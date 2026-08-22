@@ -1,9 +1,9 @@
 [project]
 name = "real_estate"
 authors = [
-    { name = "CodeNextAI.com", email = "contact@codenextai.com"}
+    { name = "Mohamed AbdElSabour", email = "eng.mohammed.sabour@gmail.com"}
 ]
-description = "ERPNext Real Estate Management App"
+description = "Real Estate Management App Solution for Frappe Framework"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
