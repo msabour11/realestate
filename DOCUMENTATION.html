@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل تطبيق إدارة العقارات - ERPNext</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2563eb; --secondary: #10b981; --accent: #f59e0b; --danger: #ef4444; --dark: #1f2937; --light: #f3f4f6; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; line-height: 1.8; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section { background: rgba(255,255,255,0.97); border-radius: 20px; padding: 35px; margin-bottom: 25px; box-shadow: 0 15px 50px rgba(0,0,0,0.2); }
+        .header { text-align: center; padding: 40px; }
+        .header h1 { font-size: 2.2rem; color: var(--dark); margin-bottom: 10px; }
+        .header .badge { display: inline-block; background: var(--primary); color: white; padding: 8px 20px; border-radius: 50px; margin-top: 10px; }
+        h2 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; font-size: 1.6rem; }
+        h3 { color: var(--dark); margin: 25px 0 15px; font-size: 1.2rem; }
+        .card { background: var(--light); border-radius: 12px; padding: 20px; margin: 15px 0; border-right: 4px solid var(--primary); }
+        .card-title { font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.9rem; }
+        th { background: var(--primary); color: white; padding: 12px; text-align: right; }
+        td { padding: 10px; border-bottom: 1px solid #e5e7eb; }
+        tr:hover { background: #f0f9ff; }
+        .workflow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 20px; background: #f0f9ff; border-radius: 12px; margin: 15px 0; }
+        .step { background: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .step.active { background: var(--primary); color: white; }
+        .arrow { font-size: 1.5rem; color: var(--primary); }
+        .scenario { background: linear-gradient(135deg, #fef3c7, #fde68a); border-radius: 12px; padding: 20px; margin: 15px 0; border-right: 4px solid var(--accent); }
+        .scenario-title { font-weight: 700; color: #92400e; margin-bottom: 10px; }
+        .scenario ol { margin-right: 20px; color: #78350f; }
+        .alert { padding: 15px; border-radius: 10px; margin: 15px 0; }
+        .alert-info { background: #dbeafe; color: #1e40af; border-right: 4px solid #3b82f6; }
+        .alert-success { background: #d1fae5; color: #065f46; border-right: 4px solid #10b981; }
+        .alert-warning { background: #fef3c7; color: #92400e; border-right: 4px solid #f59e0b; }
+        .integration { background: #ecfdf5; border-radius: 12px; padding: 20px; margin: 15px 0; border-right: 4px solid var(--secondary); }
+        .code { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 8px; font-family: monospace; direction: ltr; text-align: left; overflow-x: auto; font-size: 0.85rem; }
+        .toc { background: var(--light); padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+        .toc a { color: var(--primary); text-decoration: none; display: inline-block; margin: 5px 15px; }
+        .toc a:hover { text-decoration: underline; }
+        ul, ol { margin-right: 20px; }
+        li { margin-bottom: 5px; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } .workflow { flex-direction: column; } }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<!-- Header -->
+<div class="section header">
+    <h1>🏢 دليل تطبيق إدارة العقارات الشامل</h1>
+    <p>ERPNext Real Estate Management - الدليل التفصيلي</p>
+    <span class="badge">الإصدار 1.0 - نوفمبر 2024</span>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+    <strong>📑 المحتويات:</strong><br>
+    <a href="#overview">نظرة عامة</a>
+    <a href="#architecture">البنية والعلاقات</a>
+    <a href="#projects">المشاريع</a>
+    <a href="#units">الوحدات</a>
+    <a href="#bookings">الحجوزات</a>
+    <a href="#sales">عقود البيع</a>
+    <a href="#payments">خطط الدفع</a>
+    <a href="#commissions">العمولات</a>
+    <a href="#rentals">الإيجارات</a>
+    <a href="#reports">التقارير</a>
+    <a href="#integration">التكاملات</a>
+    <a href="#scenarios">السيناريوهات الكاملة</a>
+</div>
+
+<!-- Overview -->
+<div class="section" id="overview">
+    <h2>🎯 نظرة عامة على النظام</h2>
+    <p>تطبيق إدارة العقارات هو نظام متكامل مبني على ERPNext مصمم لشركات التطوير العقاري. يغطي دورة حياة المشروع العقاري كاملة.</p>
+    
+    <div class="alert alert-info">
+        <strong>💡 الهدف:</strong> منصة موحدة لإدارة المشاريع، المبيعات، الإيجارات، العمولات، مع التكامل المحاسبي الكامل.
+    </div>
+
+    <h3>سير العمل الرئيسي</h3>
+    <div class="workflow">
+        <div class="step">📋 إنشاء المشروع</div><span class="arrow">←</span>
+        <div class="step">🏠 إضافة الوحدات</div><span class="arrow">←</span>
+        <div class="step">📝 حجز العميل</div><span class="arrow">←</span>
+        <div class="step active">💰 عقد البيع</div><span class="arrow">←</span>
+        <div class="step">💳 التحصيل</div><span class="arrow">←</span>
+        <div class="step">🔑 التسليم</div>
+    </div>
+
+    <div class="grid">
+        <div class="card"><div class="card-title">📊 21 DocType</div>وثائق لإدارة جميع جوانب العمل العقاري</div>
+        <div class="card"><div class="card-title">📈 7 تقارير</div>تحليلية للمبيعات والتحصيلات والعمولات</div>
+        <div class="card"><div class="card-title">🔗 4 تكاملات</div>مع الحسابات، المشاريع، HR، المبيعات</div>
+    </div>
+</div>
+
+<!-- Architecture -->
+<div class="section" id="architecture">
+    <h2>🏗️ البنية المعمارية والعلاقات</h2>
+    
+    <div class="code">
+Real Estate Project (المشروع)
+    └── Property Unit (الوحدات) ─────┬──► Unit Booking (الحجز) ──► Property Sale Agreement (البيع)
+                                     │                                      │
+                                     └──► Lease Agreement (الإيجار)         ├──► Payment Schedule (الأقساط)
+                                                                            └──► Sales Commission (العمولة)
+                                                                                       │
+                                                                            ┌──────────┴──────────┐
+                                                                            ▼                     ▼
+                                                                    Sales Invoice          Payment Entry
+                                                                    (ERPNext Accounts)     (ERPNext Accounts)
+    </div>
+
+    <h3>التكامل مع وحدات ERPNext</h3>
+    <div class="grid">
+        <div class="integration">
+            <strong>💰 الحسابات (Accounts)</strong>
+            <ul>
+                <li>Sales Invoice: فواتير الأقساط</li>
+                <li>Payment Entry: تسجيل المدفوعات</li>
+                <li>Journal Entry: قيود العمولات</li>
+            </ul>
+        </div>
+        <div class="integration">
+            <strong>📊 المبيعات (Selling)</strong>
+            <ul>
+                <li>Customer: إنشاء عملاء من الحجوزات</li>
+                <li>Sales Person: ربط بالعمولات</li>
+                <li>Sales Partner: إدارة الوسطاء</li>
+            </ul>
+        </div>
+        <div class="integration">
+            <strong>👥 الموارد البشرية (HR)</strong>
+            <ul>
+                <li>Employee: ربط بالعمولات</li>
+                <li>Payroll: صرف العمولات مع الرواتب</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Projects -->
+<div class="section" id="projects">
+    <h2>🏗️ المشاريع العقارية (Real Estate Project)</h2>
+    <p>الكيان الأساسي الذي يمثل مجمع سكني أو تجاري قيد التطوير أو مكتمل.</p>
+
+    <table>
+        <tr><th>الحقل</th><th>الوصف</th><th>الأهمية التجارية</th></tr>
+        <tr><td>project_name</td><td>اسم المشروع</td><td>التعريف في جميع الوثائق</td></tr>
+        <tr><td>project_type</td><td>سكني/تجاري/مختلط</td><td>يحدد العملاء المستهدفين</td></tr>
+        <tr><td>status</td><td>تخطيط/إنشاء/مكتمل</td><td>يؤثر على إمكانية البيع</td></tr>
+        <tr><td>total_units</td><td>عدد الوحدات</td><td>يُحسب تلقائياً</td></tr>
+        <tr><td>sold_units</td><td>المباعة</td><td>مؤشر أداء المبيعات</td></tr>
+        <tr><td>expected_completion</td><td>تاريخ الإنتهاء</td><td>لجدولة التسليم</td></tr>
+    </table>
+
+    <div class="scenario">
+        <div class="scenario-title">📌 سيناريو: إنشاء مشروع جديد</div>
+        <ol>
+            <li>Real Estate Project > New</li>
+            <li>أدخل اسم المشروع "برج النخيل"</li>
+            <li>حدد النوع: سكني</li>
+            <li>أضف العنوان وتواريخ البدء والانتهاء</li>
+            <li>احفظ ← ابدأ إضافة الوحدات</li>
+        </ol>
+    </div>
+</div>
+
+<!-- Units -->
+<div class="section" id="units">
+    <h2>🏠 الوحدات العقارية (Property Unit)</h2>
+    <p>كل وحدة قابلة للبيع أو الإيجار (شقة، فيلا، مكتب، محل).</p>
+
+    <h3>حالات الوحدة</h3>
+    <div class="workflow">
+        <div class="step" style="background:#22c55e;color:white">Available متاحة</div>
+        <div class="step" style="background:#f59e0b;color:white">Reserved محجوزة</div>
+        <div class="step" style="background:#3b82f6;color:white">Sold مباعة</div>
+        <div class="step" style="background:#6b7280;color:white">Rented مؤجرة</div>
+    </div>
+
+    <table>
+        <tr><th>الحقل</th><th>الوصف</th><th>الأهمية</th></tr>
+        <tr><td>unit_id</td><td>رقم الوحدة (A-101)</td><td>المرجع في العقود</td></tr>
+        <tr><td>unit_type</td><td>شقة/فيلا/مكتب</td><td>المواصفات والتسعير</td></tr>
+        <tr><td>bedrooms</td><td>عدد الغرف</td><td>معيار البحث الرئيسي</td></tr>
+        <tr><td>square_footage</td><td>المساحة (م²)</td><td>أساس حساب السعر</td></tr>
+        <tr><td>sale_price</td><td>سعر البيع</td><td>السعر المعلن</td></tr>
+        <tr><td>floor_number</td><td>الطابق</td><td>يؤثر على التسعير</td></tr>
+        <tr><td>view_type</td><td>الإطلالة</td><td>عامل تسعير إضافي</td></tr>
+    </table>
+</div>
+
+<!-- Bookings -->
+<div class="section" id="bookings">
+    <h2>📝 حجوزات الوحدات (Unit Booking)</h2>
+    <p>المرحلة الأولى في البيع - العميل يحجز وحدة لفترة محددة مقابل مبلغ الحجز.</p>
+
+    <h3>دورة حياة الحجز</h3>
+    <div class="workflow">
+        <div class="step">Draft مسودة</div><span class="arrow">←</span>
+        <div class="step" style="background:#22c55e;color:white">Active فعّال</div><span class="arrow">←</span>
+        <div class="step" style="background:#3b82f6;color:white">Converted تم التحويل</div>
+    </div>
+
+    <div class="scenario">
+        <div class="scenario-title">📌 سيناريو: حجز وحدة</div>
+        <ol>
+            <li>Unit Booking > New</li>
+            <li>اختر الوحدة (يجب أن تكون Available)</li>
+            <li>أدخل بيانات العميل</li>
+            <li>حدد مبلغ الحجز (5%) وفترة الصلاحية (30 يوم)</li>
+            <li>Submit ← تتغير حالة الوحدة لـ Reserved</li>
+            <li>خلال الصلاحية: Convert to Sale</li>
+        </ol>
+    </div>
+
+    <div class="alert alert-warning">
+        <strong>⚠️</strong> إذا انتهت الصلاحية دون تحويل، تعود الوحدة تلقائياً لـ Available
+    </div>
+</div>
+
+<!-- Sales -->
+<div class="section" id="sales">
+    <h2>💼 عقود البيع (Property Sale Agreement)</h2>
+    <p>الوثيقة الرسمية التي تنقل ملكية الوحدة للمشتري.</p>
+
+    <h3>مراحل العقد</h3>
+    <div class="workflow">
+        <div class="step">Draft</div><span class="arrow">←</span>
+        <div class="step" style="background:#22c55e;color:white">Active</div><span class="arrow">←</span>
+        <div class="step" style="background:#f59e0b;color:white">Pending Handover</div><span class="arrow">←</span>
+        <div class="step" style="background:#3b82f6;color:white">Registered</div>
+    </div>
+
+    <table>
+        <tr><th>الحقل</th><th>الوصف</th><th>الحساب</th></tr>
+        <tr><td>sale_price</td><td>السعر النهائي</td><td>بعد الخصم</td></tr>
+        <tr><td>discount_amount</td><td>الخصم</td><td>original - sale</td></tr>
+        <tr><td>vat_amount</td><td>الضريبة</td><td>price × 15%</td></tr>
+        <tr><td>total_paid</td><td>المدفوع</td><td>مجموع الأقساط</td></tr>
+        <tr><td>total_outstanding</td><td>المتبقي</td><td>price - paid</td></tr>
+        <tr><td>commission_amount</td><td>العمولة</td><td>price × commission%</td></tr>
+    </table>
+
+    <div class="scenario">
+        <div class="scenario-title">📌 سيناريو: تحويل حجز لبيع</div>
+        <ol>
+            <li>من الحجز: Convert to Sale</li>
+            <li>يُنشأ عقد بيع ببيانات الحجز</li>
+            <li>اختر خطة الدفع</li>
+            <li>Generate Payment Schedule</li>
+            <li>Submit ← تتغير الوحدة لـ Sold</li>
+        </ol>
+    </div>
+</div>
+
+<!-- Payments -->
+<div class="section" id="payments">
+    <h2>💰 خطط الدفع (Payment Plan)</h2>
+    <p>قوالب تحدد تقسيم سعر الوحدة على دفعات.</p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">📊 خطة قياسية</div>
+            <ul><li>حجز: 5%</li><li>مقدمة: 15%</li><li>بناء: 30%</li><li>تسليم: 50%</li></ul>
+        </div>
+        <div class="card">
+            <div class="card-title">📈 خطة ما بعد التسليم</div>
+            <ul><li>حجز: 5%</li><li>مقدمة: 10%</li><li>بناء: 25%</li><li>تسليم: 20%</li><li>بعد التسليم: 40%</li></ul>
+        </div>
+    </div>
+
+    <h3>جدول أقساط (مثال لـ 1,000,000)</h3>
+    <table>
+        <tr><th>الدفعة</th><th>النسبة</th><th>المبلغ</th><th>الاستحقاق</th><th>الحالة</th></tr>
+        <tr><td>الحجز</td><td>5%</td><td>50,000</td><td>فوري</td><td style="color:green">✓ مدفوع</td></tr>
+        <tr><td>المقدمة</td><td>15%</td><td>150,000</td><td>30 يوم</td><td style="color:green">✓ مدفوع</td></tr>
+        <tr><td>قسط 1</td><td>10%</td><td>100,000</td><td>6 أشهر</td><td style="color:orange">⏳ قيد السداد</td></tr>
+        <tr><td>قسط 2</td><td>10%</td><td>100,000</td><td>12 شهر</td><td>○ لم يحن</td></tr>
+        <tr><td>قسط 3</td><td>10%</td><td>100,000</td><td>18 شهر</td><td>○ لم يحن</td></tr>
+        <tr><td>التسليم</td><td>50%</td><td>500,000</td><td>عند التسليم</td><td>○ لم يحن</td></tr>
+    </table>
+</div>
+
+<!-- Commissions -->
+<div class="section" id="commissions">
+    <h2>💼 نظام العمولات (Sales Commission)</h2>
+    <p>تتبع المستحقات لموظفي المبيعات والوسطاء.</p>
+
+    <div class="grid">
+        <div class="card"><div class="card-title">👤 موظف مبيعات</div>عمولة 1-2% تُصرف مع الراتب</div>
+        <div class="card"><div class="card-title">🤝 وسيط عقاري</div>عمولة 2-5% تُصرف بفاتورة</div>
+        <div class="card"><div class="card-title">👥 إحالة</div>عمولة 0.5-1% للموظفين الآخرين</div>
+    </div>
+
+    <div class="scenario">
+        <div class="scenario-title">📌 سيناريو: حساب عمولة</div>
+        <ol>
+            <li>عقد بيع بـ 1,000,000 ريال</li>
+            <li>نسبة العمولة: 2%</li>
+            <li>المبلغ: 1,000,000 × 2% = 20,000</li>
+            <li>بونص: +5,000 = 25,000</li>
+            <li>ضريبة 15%: -3,750 = 21,250 صافي</li>
+            <li>الحالة: Pending ← Approved ← Paid</li>
+        </ol>
+    </div>
+</div>
+
+<!-- Rentals -->
+<div class="section" id="rentals">
+    <h2>🏠 إدارة الإيجارات (Lease Agreement)</h2>
+    <p>إدارة عقود تأجير الوحدات.</p>
+
+    <table>
+        <tr><th>الحقل</th><th>الوصف</th></tr>
+        <tr><td>tenant</td><td>المستأجر (Customer)</td></tr>
+        <tr><td>property_unit</td><td>الوحدة المؤجرة</td></tr>
+        <tr><td>lease_start/end</td><td>فترة الإيجار</td></tr>
+        <tr><td>rent_amount</td><td>الإيجار الشهري</td></tr>
+        <tr><td>security_deposit</td><td>التأمين</td></tr>
+        <tr><td>billing_frequency</td><td>شهري/ربع سنوي/سنوي</td></tr>
+    </table>
+
+    <div class="integration">
+        <strong>🔗 التكامل:</strong> يمكن إنشاء Subscription لفوترة الإيجار تلقائياً كل شهر
+    </div>
+</div>
+
+<!-- Reports -->
+<div class="section" id="reports">
+    <h2>📊 التقارير</h2>
+    <div class="grid">
+        <div class="card"><div class="card-title">📈 Sales Summary Report</div>ملخص المبيعات حسب المشروع - الوحدات المباعة والمتاحة والقيمة</div>
+        <div class="card"><div class="card-title">💰 Collection Report</div>تتبع التحصيلات والمتأخرات مع تنبيهات الأقساط المستحقة</div>
+        <div class="card"><div class="card-title">🏠 Unit Status Report</div>حالة جميع الوحدات مع فلاتر متقدمة</div>
+        <div class="card"><div class="card-title">💼 Commission Report</div>عمولات الموظفين والوسطاء مع حالة الصرف</div>
+        <div class="card"><div class="card-title">📋 Rent Roll Report</div>الإيرادات الإيجارية الشهرية</div>
+        <div class="card"><div class="card-title">⏰ Lease Expiry Report</div>العقود المنتهية قريباً للتجديد</div>
+    </div>
+</div>
+
+<!-- Integration -->
+<div class="section" id="integration">
+    <h2>🔗 التكامل مع ERPNext</h2>
+    
+    <h3>الحسابات</h3>
+    <div class="code">
+Property Sale Agreement (Submit)
+    ├── Creates: Sales Invoice (for each installment)
+    │       └── On Payment: Payment Entry
+    │               └── Auto: GL Entry (Debit: Bank, Credit: Revenue)
+    │
+    └── Creates: Sales Commission
+            └── On Approval: Journal Entry (Debit: Commission Expense, Credit: Payable)
+    </div>
+
+    <h3>المبيعات</h3>
+    <ul>
+        <li><strong>Customer:</strong> يُنشأ تلقائياً من الحجز</li>
+        <li><strong>Sales Person:</strong> مرتبط بالعمولات</li>
+        <li><strong>Sales Partner:</strong> الوسطاء الخارجيين</li>
+    </ul>
+
+    <h3>الموارد البشرية</h3>
+    <ul>
+        <li><strong>Employee:</strong> ربط الموظفين بالعمولات</li>
+        <li><strong>Additional Salary:</strong> صرف العمولات مع الرواتب</li>
+    </ul>
+</div>
+
+<!-- Scenarios -->
+<div class="section" id="scenarios">
+    <h2>📋 السيناريوهات الكاملة</h2>
+
+    <div class="scenario">
+        <div class="scenario-title">🏢 السيناريو الكامل: من إنشاء المشروع حتى التسليم</div>
+        <ol>
+            <li><strong>إنشاء المشروع:</strong> Real Estate Project > New > "برج السعادة" > سكني > 50 وحدة</li>
+            <li><strong>إضافة الوحدات:</strong> Property Unit > Import from Excel (50 شقة)</li>
+            <li><strong>العميل يحجز:</strong> Unit Booking > شقة A-101 > حجز 50,000 > صلاحية 30 يوم</li>
+            <li><strong>تحويل لبيع:</strong> Convert to Sale > خطة دفع قياسية > سعر 1,000,000</li>
+            <li><strong>إنشاء الأقساط:</strong> Generate Payment Schedule > 6 أقساط</li>
+            <li><strong>تحصيل:</strong> لكل قسط: Sales Invoice > Payment Entry</li>
+            <li><strong>العمولة:</strong> Sales Commission > 20,000 > Approve > صرف</li>
+            <li><strong>التسليم:</strong> تغيير الحالة لـ Handover Complete</li>
+            <li><strong>التسجيل:</strong> إرفاق الصك > تغيير لـ Registered</li>
+        </ol>
+    </div>
+
+    <div class="scenario">
+        <div class="scenario-title">🔄 السيناريو: إلغاء حجز</div>
+        <ol>
+            <li>فتح الحجز > Cancel</li>
+            <li>تحديد سبب الإلغاء</li>
+            <li>تحديد المبلغ المسترد (إن وجد)</li>
+            <li>تلقائياً: الوحدة تعود لـ Available</li>
+        </ol>
+    </div>
+
+    <div class="scenario">
+        <div class="scenario-title">💰 السيناريو: تأخر في السداد</div>
+        <ol>
+            <li>Collection Report > فلتر: Overdue Only</li>
+            <li>تظهر الأقساط المتأخرة مع عدد الأيام</li>
+            <li>إرسال تذكير للعميل</li>
+            <li>تطبيق غرامة تأخير (إن وجدت)</li>
+        </ol>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="section" style="text-align: center;">
+    <p>📧 للدعم الفني: support@example.com</p>
+    <p>🌐 تم التطوير باستخدام ERPNext Framework</p>
+    <p style="color: #6b7280; margin-top: 10px;">© 2024 - Real Estate Management Module</p>
+</div>
+
+</div>
+</body>
+</html>

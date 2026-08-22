@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:type_name",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "type_name",
+  "type_name_arabic",
+  "type_code",
+  "category",
+  "column_break_basic",
+  "default_bedrooms",
+  "default_bathrooms",
+  "default_area",
+  "description_section",
+  "description",
+  "features_section",
+  "default_features"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Type Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "type_name_arabic",
+   "fieldtype": "Data",
+   "label": "Type Name (Arabic)"
+  },
+  {
+   "fieldname": "type_code",
+   "fieldtype": "Data",
+   "label": "Type Code"
+  },
+  {
+   "default": "Residential",
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Category",
+   "options": "Residential\nCommercial\nIndustrial\nLand"
+  },
+  {
+   "fieldname": "column_break_basic",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "default_bedrooms",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Default Bedrooms"
+  },
+  {
+   "default": "0",
+   "fieldname": "default_bathrooms",
+   "fieldtype": "Int",
+   "label": "Default Bathrooms"
+  },
+  {
+   "default": "0",
+   "fieldname": "default_area",
+   "fieldtype": "Float",
+   "label": "Default Area (sqm)"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "features_section",
+   "fieldtype": "Section Break",
+   "label": "Default Features"
+  },
+  {
+   "fieldname": "default_features",
+   "fieldtype": "Table",
+   "label": "Default Features",
+   "options": "Property Feature"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Unit Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

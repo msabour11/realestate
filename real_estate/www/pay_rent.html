@@ -1,0 +1,48 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="portal-page">
+  <div class="hero text-center mb-6">
+    <h1 class="text-3xl font-bold">Pay Rent</h1>
+    <p class="text-gray-600">Review and pay outstanding invoices linked to your account.</p>
+  </div>
+
+  {% if invoices %}
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm border rounded">
+      <thead>
+        <tr class="border-b bg-gray-50">
+          <th class="text-left py-2 px-3">Invoice</th>
+          <th class="text-left py-2 px-3">Posting Date</th>
+          <th class="text-left py-2 px-3">Due Date</th>
+          <th class="text-right py-2 px-3">Total</th>
+          <th class="text-right py-2 px-3">Outstanding</th>
+          <th class="text-center py-2 px-3">Status</th>
+          <th class="text-center py-2 px-3">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for invoice in invoices %}
+        <tr class="border-b">
+          <td class="py-2 px-3"><a href="{{ frappe.utils.get_url_to_form('Sales Invoice', invoice.name) }}" class="text-blue-600">{{ invoice.name }}</a></td>
+          <td class="py-2 px-3">{{ frappe.format(invoice.posting_date, {"fieldtype": "Date"}) }}</td>
+          <td class="py-2 px-3">{{ frappe.format(invoice.due_date, {"fieldtype": "Date"}) }}</td>
+          <td class="py-2 px-3 text-right">{{ frappe.format(invoice.grand_total, {"fieldtype": "Currency"}) }}</td>
+          <td class="py-2 px-3 text-right">{{ frappe.format(invoice.outstanding_amount, {"fieldtype": "Currency"}) }}</td>
+          <td class="py-2 px-3 text-center">{{ invoice.status }}</td>
+          <td class="py-2 px-3 text-center">
+            <a href="/orders/{{ invoice.name }}" class="btn btn-primary btn-sm">Pay Now</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card p-6 text-center border rounded">
+    <h2 class="text-xl font-semibold mb-2">No Outstanding Invoices</h2>
+    <p class="text-gray-600">Great news! You have no invoices due right now.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

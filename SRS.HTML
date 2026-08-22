@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive SRS | ERPNext Real Estate App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: "Calm Harmony" - Warm neutrals (beige/white) with slate gray and green accents. -->
+    
+    <!-- Application Structure Plan: The SPA is designed as an "interactive specification document" or "requirements dashboard."
+    - A sticky sidebar (desktop) / top-bar (mobile) provides persistent navigation, allowing users to jump to any major section (Introduction, Personas, Functional Requirements, etc.).
+    - This structure is user-friendly for a dense, technical document like an SRS, as it provides both a linear reading path and, more importantly, quick random-access for users needing to reference a specific requirement.
+    - Key Interactions:
+        1. Scroll-spy highlighting for the active navigation link.
+        2. A tabbed interface for the "System Features" section, which is the core of the document. This breaks the 8 feature modules into manageable, selectable chunks, preventing an overwhelmingly long page.
+        3. A Chart.js visualization provides a high-level summary of the feature scope.
+    - This design prioritizes scannability, quick reference, and digestibility, which are the primary ways users interact with an SRS. -->
+
+    <!-- Visualization & Content Choices:
+    - Report Info: 8 Core Features (SRS 2.2). Goal: Show high-level scope. Viz/Presentation: Donut Chart. Interaction: Hover for tooltips. Justification: Visually breaks down the 8-module scope for a quick overview. Library: Chart.js.
+    - Report Info: User Classes (SRS 2.3). Goal: Introduce stakeholders/permissions. Viz/Presentation: Grid of "Persona Cards". Interaction: None. Justification: More visually engaging and scannable than the original table. Library: HTML/Tailwind.
+    - Report Info: System Features (SRS 3.1-3.8). Goal: Detail all functional requirements. Viz/Presentation: Tabbed Interface. Interaction: Click tabs to reveal module content. Justification: This is the most critical design choice. It organizes the densest, most complex part of the SRS into 8 digestible, user-selectable chunks, which is essential for usability. Library: HTML/Tailwind/JS.
+    - Report Info: Requirement Details (e.g., 3.1.2). Goal: Make technical details scannable. Viz/Presentation: Styled lists with custom tags for requirement IDs, DocTypes, and Fields. Interaction: None. Justification: Styling technical keywords (DocTypes, fields) improves readability for the target audience (devs, QA). Library: HTML/Tailwind (custom CSS).
+    - Report Info: Interfaces & NFRs (SRS 4.0, 5.0). Goal: Inform on technicals. Viz/Presentation: Styled lists/cards. Interaction: None. Justification: Simple, clear presentation. Library: HTML/Tailwind.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfcf9;
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            @apply block w-full px-4 py-2 text-left text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-200 hover:text-gray-900 transition-colors duration-150;
+        }
+        .nav-link.active {
+            @apply bg-gray-800 text-white shadow-sm;
+        }
+        .tab-button {
+            @apply px-4 py-2 text-sm font-medium rounded-md transition-colors duration-150;
+        }
+        .tab-button.active {
+            @apply bg-gray-800 text-white;
+        }
+        .tab-button:not(.active) {
+            @apply text-gray-600 hover:bg-gray-200;
+        }
+        .tab-content {
+            @apply hidden;
+        }
+        .tab-content.active {
+            @apply block;
+        }
+        .card {
+            @apply bg-white p-6 rounded-xl shadow-sm border border-gray-100;
+        }
+        .req-id {
+            @apply font-bold text-gray-700 mr-2;
+        }
+        .doctype-tag {
+            @apply inline-block bg-blue-100 text-blue-800 text-xs font-mono font-bold px-2 py-1 rounded-md;
+        }
+        .field-tag {
+            @apply inline-block bg-gray-100 text-gray-700 text-xs font-mono font-semibold px-2 py-1 rounded;
+        }
+        .section-title {
+            @apply text-3xl font-bold text-gray-900 mb-2;
+        }
+        .section-intro {
+            @apply text-lg text-gray-600 mb-6;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="relative min-h-screen md:flex">
+        
+        <nav class="sticky top-0 h-screen bg-gray-100 border-r border-gray-200 w-64 p-5 hidden md:block">
+            <h2 class="text-lg font-bold text-gray-900 mb-1">ERPNext Real Estate</h2>
+            <p class="text-xs text-gray-500 mb-6">Interactive SRS (v1.0)</p>
+            <ul class="space-y-2" id="desktop-nav">
+                <li><a href="#introduction" class="nav-link active">1.0 Introduction</a></li>
+                <li><a href="#overview" class="nav-link">2.0 Overall Description</a></li>
+                <li><a href="#features" class="nav-link">3.0 System Features</a></li>
+                <li><a href="#interfaces" class="nav-link">4.0 Interfaces</a></li>
+                <li><a href="#nfrs" class="nav-link">5.0 Non-Functional</a></li>
+            </ul>
+        </nav>
+
+        <nav class="md:hidden sticky top-0 bg-white shadow-sm z-10 p-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-bold text-gray-900">Real Estate SRS</h2>
+                <select id="mobile-nav" class="border-gray-300 rounded-md shadow-sm text-sm">
+                    <option value="#introduction">1.0 Introduction</option>
+                    <option value="#overview">2.0 Overall Description</option>
+                    <option value="#features">3.0 System Features</option>
+                    <option value="#interfaces">4.0 Interfaces</option>
+                    <option value="#nfrs">5.0 Non-Functional</option>
+                </select>
+            </div>
+        </nav>
+
+        <main class="flex-1 p-6 md:p-10 max-w-7xl mx-auto">
+            
+            <section id="introduction" class="mb-12 scroll-m-20">
+                <h1 class="text-4xl font-bold text-gray-900 mb-6">Software Requirements Specification</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">1.1 Purpose</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            This document specifies the software requirements for the **ERPNext Real Estate Management App**. It provides a detailed description of the system's functional requirements, non-functional requirements, and external interfaces, acting as the definitive guide for development and verification.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">1.4 Product Scope</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            The product is a custom Frappe application to be installed on an ERPNext instance. It provides an integrated solution for managing the real estate lifecycle (listings, leasing, sales, maintenance) by leveraging core ERPNext modules like Accounting and CRM.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="overview" class="mb-12 scroll-m-20">
+                <h2 class="section-title">2.0 Overall Description</h2>
+                <p class="section-intro">
+                    This section provides a high-level overview of the product, its features, and the key user roles.
+                </p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold text-center mb-4">2.2 Feature Module Breakdown</h3>
+                        <div class="chart-container">
+                            <canvas id="moduleChart"></canvas>
+                        </div>
+                        <p class="text-sm text-gray-600 text-center mt-4">This chart illustrates the 8 primary feature modules that define the application's scope.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-4">2.5 Design Constraints</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li>All backend logic shall be written in **Python 3**.</li>
+                            <li>All client-side scripting shall be written in **JavaScript (ES6+)**.</li>
+                            <li>All UI elements must adhere to the Frappe framework standards.</li>
+                            <li>The system **must not** use blocking functions (`alert()`, `confirm()`).</li>
+                            <li>The system **must** integrate with and leverage existing DocTypes (e.g., `Customer`, `Sales Invoice`) and **must not** duplicate their functionality.</li>
+                            <li>All custom reports must be built using the standard Frappe report builder.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-semibold mb-4">2.3 User Classes and Characteristics</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Property Manager</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">(Persona: Priya)</p>
+                        <p class="text-gray-700">Manages leases, maintenance, and owner reporting. Has Full CRUD on `Property`, `Unit`, `Lease Agreement`, etc.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Sales Agent</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">(Persona: Samir)</p>
+                        <p class="text-gray-700">Manages leads, opportunities, and sales/lease contracts. Has Read on `Property Unit` and CRUD on `Opportunity`.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Accounts Executive</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">(Persona: Anand)</p>
+                        <p class="text-gray-700">Manages invoicing, payments, and expenses. Has Read on `Lease Agreement` and full access to financial DocTypes.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Tenant</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">(Persona: Tanya)</p>
+                        <p class="text-gray-700">External user (Portal). Can view their `Lease Agreement`, `Sales Invoices`, and create `Maintenance Requests`.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Property Owner</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">(Persona: Omar)</p>
+                        <p class="text-gray-700">External user (Portal). Can view their `Property` dashboard and reports.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Real Estate Developer</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">(Persona: Dev)</p>
+                        <p class="text-gray-700">High-level user, tracks project status and sales. Typically has Read-only access to most app modules.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" class="mb-12 scroll-m-20">
+                <h2 class="section-title">3.0 System Features (Functional Requirements)</h2>
+                <p class="section-intro">
+                    This section details the 8 core functional modules of the application. Use the tabs below to explore the specific, testable requirements for each module.
+                </p>
+                <div class="card">
+                    <div class="flex flex-wrap gap-2 border-b border-gray-200 pb-4 mb-6" id="tab-buttons">
+                        <button class="tab-button active" data-tab="f1">3.1 Property & Unit</button>
+                        <button class="tab-button" data-tab="f2">3.2 Lease Mgmt</button>
+                        <button class="tab-button" data-tab="f3">3.3 Maintenance</button>
+                        <button class="tab-button" data-tab="f4">3.4 Sales Mgmt</button>
+                        <button class="tab-button" data-tab="f5">3.5 Tenant Portal</button>
+                        <button class="tab-button" data-tab="f6">3.6 Owner Portal</button>
+                        <button class="tab-button" data-tab="f7">3.7 CRM Integration</button>
+                        <button class="tab-button" data-tab="f8">3.8 Facility Booking</button>
+                    </div>
+
+                    <div id="tab-contents">
+                        <div class="tab-content active" id="f1">
+                            <h3 class="text-2xl font-semibold mb-4">3.1 Feature: Property & Unit Management</h3>
+                            <ul class="list-none space-y-3 text-gray-700">
+                                <li><span class="req-id">3.1.1</span>The system shall provide a DocType named <span class="doctype-tag">Property</span>.</li>
+                                <li><span class="req-id">3.1.2</span>The <span class="doctype-tag">Property</span> DocType shall include fields for: <span class="field-tag">Property Name</span>, <span class="field-tag">Property Type</span>, <span class="field-tag">Address</span>, <span class="field-tag">Property Manager</span>, <span class="field-tag">Property Owner</span>, <span class="field-tag">Amenities (Child Table)</span>, <span class="field-tag">Attachments</span>.</li>
+                                <li><span class="req-id">3.1.3</span>The system shall provide a DocType named <span class="doctype-tag">Property Unit</span>.</li>
+                                <li><span class="req-id">3.1.4</span>The <span class="doctype-tag">Property Unit</span> DocType shall include fields for: <span class="field-tag">Unit ID</span>, <span class="field-tag">Parent Property (Link)</span>, <span class="field-tag">Status (Select)</span>, <span class="field-tag">Unit Type</span>, <span class="field-tag">Square Footage</span>, <span class="field-tag">Market Rent</span>, <span class="field-tag">Sale Price</span>, <span class="field-tag">Current Tenant (Read-Only)</span>.</li>
+                                <li><span class="req-id">3.1.5</span>The system shall provide a hierarchical tree view ("Properties & Units").</li>
+                                <li><span class="req-id">3.1.6</span>The system shall provide a custom report "Unit Availability Report" filterable by <span class="field-tag">Status</span>.</li>
+                                <li><span class="req-id">3.1.7</span>The system shall provide a custom dashboard for the <span class="doctype-tag">Property</span> DocType.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="f2">
+                            <h3 class="text-2xl font-semibold mb-4">3.2 Feature: Lease Management</h3>
+                            <ul class="list-none space-y-3 text-gray-700">
+                                <li><span class="req-id">3.2.1</span>The system shall provide a DocType named <span class="doctype-tag">Lease Agreement</span>.</li>
+                                <li><span class="req-id">3.2.2</span>The <span class="doctype-tag">Lease Agreement</span> DocType shall include fields for: <span class="field-tag">Tenant (Link: Customer)</span>, <span class="field-tag">Property Unit (Link)</span>, <span class="field-tag">Lease Start Date</span>, <span class="field-tag">Lease End Date</span>, <span class="field-tag">Rent Amount</span>, <span class="field-tag">Rent Cycle</span>, <span class="field-tag">Security Deposit Amount</span>, <span class="field-tag">Status</span>.</li>
+                                <li><span class="req-id">3.2.3</span>Upon `Submit` of an "Active" <span class="doctype-tag">Lease Agreement</span>, the system **shall** automatically:
+                                    <ul class="list-disc list-inside ml-6 mt-2">
+                                        <li>Set <span class="doctype-tag">Property Unit</span> `Status` to "Occupied".</li>
+                                        <li>Set <span class="doctype-tag">Property Unit</span> `Current Tenant` field.</li>
+                                        <li>Create a new `Subscription` document for rent invoices.</li>
+                                        <li>(Optional) Create a one-time `Sales Invoice` for the security deposit.</li>
+                                    </ul>
+                                </li>
+                                <li><span class="req-id">3.2.4</span>Upon `Cancel` or `Expire` of a <span class="doctype-tag">Lease Agreement</span>, the system **shall** automatically:
+                                    <ul class="list-disc list-inside ml-6 mt-2">
+                                        <li>Set <span class="doctype-tag">Property Unit</span> `Status` to "Vacant".</li>
+                                        <li>Clear the <span class="doctype-tag">Property Unit</span> `Current Tenant` field.</li>
+                                        <li>Stop the associated `Subscription` document.</li>
+                                    </ul>
+                                </li>
+                                <li><span class="req-id">3.2.5</span>The system shall generate automated email notifications 90, 60, and 30 days before the `Lease End Date`.</li>
+                                <li><span class="req-id">3.2.6</span>The system shall provide a "Rent Roll Report".</li>
+                                <li><span class="req-id">3.2.7</span>The system shall provide a "Lease Expiry Report".</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="f3">
+                            <h3 class="text-2xl font-semibold mb-4">3.3 Feature: Maintenance Management</h3>
+                            <ul class="list-none space-y-3 text-gray-700">
+                                <li><span class="req-id">3.3.1</span>The system shall provide a DocType named <span class="doctype-tag">Maintenance Request</span>.</li>
+                                <li><span class="req-id">3.3.2</span>The <span class="doctype-tag">Maintenance Request</span> DocType shall include fields for: <span class="field-tag">Raised By</span>, <span class="field-tag">Property</span>, <span class="field-tag">Unit</span>, <span class="field-tag">Issue Description</span>, <span class="field-tag">Priority</span>, <span class="field-tag">Status</span>, <span class="field-tag">Assigned To</span>.</li>
+                                <li><span class="req-id">3.3.3</span>The system shall allow a <span class="doctype-tag">Maintenance Request</span> to be created from the Tenant Portal.</li>
+                                <li><span class="req-id">3.3.4</span>The system shall allow a <span class="doctype-tag">Maintenance Request</span> to generate a `Maintenance Visit` document.</li>
+                                <li><span class="req-id">3.3.5</span>The system shall allow a <span class="doctype-tag">Maintenance Request</span> to be linked to a `Purchase Invoice` or `Stock Entry` to capture costs.</li>
+                                <li><span class="req-id">3.3.6</span>The system shall roll up all captured costs to the linked <span class="doctype-tag">Property</span> and <span class="doctype-tag">Unit</span> DocTypes.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="f4">
+                            <h3 class="text-2xl font-semibold mb-4">3.4 Feature: Property Sales Management</h3>
+                            <ul class="list-none space-y-3 text-gray-700">
+                                <li><span class="req-id">3.4.1</span>The system shall provide a DocType named <span class="doctype-tag">Property Sale Agreement</span>.</li>
+                                <li><span class="req-id">3.4.2</span>The <span class="doctype-tag">Property Sale Agreement</span> DocType shall include fields for: <span class="field-tag">Buyer (Link: Customer)</span>, <span class="field-tag">Property Unit (Link)</span>, <span class="field-tag">Sale Price</span>, <span class="field-tag">Sales Agent</span>, and a Child Table <span class="field-tag">Payment Plan</span>.</li>
+                                <li><span class="req-id">3.4.3</span>The <span class="field-tag">Payment Plan</span> child table shall include fields for: `Installment Name`, `Due Date`, `Amount`.</li>
+                                <li><span class="req-id">3.4.4</span>The system shall provide a mechanism to generate a `Sales Invoice` or `Payment Request` for each line in the `Payment Plan`.</li>
+                                <li><span class="req-id">3.4.5</span>The system shall allow a <span class="doctype-tag">Property Sale Agreement</span> to be created from a "Won" `Opportunity`.</li>
+                                <li><span class="req-id">3.4.6</span>Upon creation of a <span class="doctype-tag">Property Sale Agreement</span>, the system shall update the <span class="doctype-tag">Property Unit</span> `Status` to "Sold (Pending Handover)".</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="f5">
+                            <h3 class="text-2xl font-semibold mb-4">3.5 Feature: Tenant Portal</h3>
+                            <ul class="list-none space-y-3 text-gray-700">
+                                <li><span class="req-id">3.5.1</span>The system shall provide a portal page ("My Lease") for authenticated Tenants to view their active <span class="doctype-tag">Lease Agreement</span> details and payment history.</li>
+                                <li><span class="req-id">3.5.2</span>The system shall provide a portal page ("Pay Rent") for Tenants to view outstanding `Sales Invoices` and pay them via an integrated Payment Gateway.</li>
+                                <li><span class="req-id">3.5.3</span>The system shall provide a Web Form ("Submit Maintenance Request") that allows Tenants to create a <span class="doctype-tag">Maintenance Request</span> document from the portal.</li>
+                                <li><span class="req-id">3.5.4</span>The Tenant portal shall allow Tenants to view the `Status` of their submitted `Maintenance Requests`.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="f6">
+                            <h3 class="text-2xl font-semibold mb-4">3.6 Feature: Owner Portal</h3>
+                            <ul class="list-none space-y-3 text-gray-700">
+                                <li><span class="req-id">3.6.1</span>The system shall provide a portal page ("My Properties") for authenticated Property Owners to view a list of `Properties` linked to them.</li>
+                                <li><span class="req-id">3.6.2</span>The portal shall display a dashboard for each property showing: Occupancy Status, Current Tenant, Recent Income, and Recent Expenses.</li>
+                                <li><span class="req-id">3.6.3</span>The system shall provide read-only portal access to a simplified "Owner P&L Statement" report, filtered by the owner's properties.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-content" id="f7">
+                            <h3 class="text-2xl font-semibold mb-4">3.7 Feature: Advanced CRM Integration</h3>
+                            <ul class="list-none space-y-3 text-gray-700">
+                                <li><span class="req-id">3.7.1</span>The system shall provide an inbound API endpoint to receive data (e.g., JSON payload) from external websites.</li>
+                                <li><span class="req-id">3.7.2</span>The API endpoint, upon receiving valid data, **shall** automatically create a new `Lead` document in the ERPNext CRM.</li>
+                                <li><span class="req-id">3.7.3</span>The system shall correctly populate the `Lead Source` field based on the incoming API request.</li>
+                                <li><span class="req-id">3.7.4</span>The system shall support a configurable rule (e.g., round-robin) to automatically assign new leads to `Users`.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="f8">
+                            <h3 class="text-2xl font-semibold mb-4">3.8 Feature: Facility Booking</h3>
+                            <ul class="list-none space-y-3 text-gray-700">
+                                <li><span class="req-id">3.8.1</span>The system shall provide a DocType named <span class="doctype-tag">Bookable Facility</span> with fields for: <span class="field-tag">Facility Name</span>, <span class="field-tag">Property</span>, <span class="field-tag">Booking Fee</span>, <span class="field-tag">Booking Rules</span>.</li>
+                                <li><span class="req-id">3.8.2</span>The system shall provide a DocType named <span class="doctype-tag">Facility Booking</span> with fields for: <span class="field-tag">Tenant</span>, <span class="field-tag">Facility</span>, <span class="field-tag">Start Time</span>, <span class="field-tag">End Time</span>, <span class="field-tag">Status</span>.</li>
+                                <li><span class="req-id">3.8.3</span>The system shall provide a portal page ("Book Facility") for Tenants, displaying a calendar view of availability.</li>
+                                <li><span class="req-id">3.8.4</span>The portal shall allow Tenants to create a <span class="doctype-tag">Facility Booking</span> document.</li>
+                                <li><span class="req-id">3.8.5</span>Upon confirmation of a <span class="doctype-tag">Facility Booking</span> with a `Booking Fee`, the system shall automatically generate a `Sales Invoice` for the Tenant.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="interfaces" class="mb-12 scroll-m-20">
+                <h2 class="section-title">4.0 External Interface Requirements</h2>
+                <p class="section-intro">
+                    This section defines how the system will interact with users, other software components, and communication protocols.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">4.1 User Interfaces</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li>**Backend UI:** Fully integrated into the standard ERPNext Desk.</li>
+                            <li>**Custom Workspace:** A "Real Estate Dashboard" workspace shall be the main landing page.</li>
+                            <li>**Portal UI:** Responsive web-based portals for Tenants and Owners.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">4.3 Software Interfaces</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li>**ERPNext Core:** Bi-directional interface with Accounting (`Sales Invoice`), CRM (`Customer`, `Lead`), and Maintenance (`Maintenance Visit`) modules.</li>
+                            <li>**External API (Inbound):** A REST API endpoint for `Lead` creation (see 3.7.1).</li>
+                            <li>**Payment Gateway:** Tenant Portal shall interface with standard ERPNext-compatible payment gateways.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="nfrs" class="mb-12 scroll-m-20">
+                <h2 class="section-title">5.0 Non-Functional Requirements</h2>
+                <p class="section-intro">
+                    This final section outlines the technical and usability standards the application must meet, focusing on performance, security, and reliability.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">5.1 Performance</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><span class="req-id">5.1.1</span> "Rent Roll Report" and "Unit Availability Report" shall load within 10 seconds for 10k units / 5k leases.</li>
+                            <li><span class="req-id">5.1.2</span> Portal pages shall load within 5 seconds for authenticated users.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">5.2 Security</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><span class="req-id">5.2.1</span> All data access governed by Frappe Role & Permission system.</li>
+                            <li><span class="req-id">5.2.2</span> (If configured) Property Managers shall only see their assigned properties.</li>
+                            <li><span class="req-id">5.2.3</span> Tenants **must only** see their *own* portal data.</li>
+                            <li><span class="req-id">5.2.4</span> Owners **must only** see portal data for *their* linked properties.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">5.3 Usability</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><span class="req-id">5.3.1</span> "Real Estate Dashboard" workspace shall provide quick links.</li>
+                            <li><span class="req-id">5.3.2</span> Portals shall be intuitive and require no training.</li>
+                            <li><span class="req-id">5.3.3</span> All financial automation must be clearly logged and traceable.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">5.4 Reliability</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><span class="req-id">5.4.1</span> The system shall not interfere with the standard operation or upgrade process of ERPNext.</li>
+                            <li><span class="req-id">5.4.2</span> Failure of an automated process shall be logged in the `Error Log` and not cause a system crash.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // --- Chart.js Donut Chart ---
+            const ctx = document.getElementById('moduleChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [
+                            'Property & Unit',
+                            'Lease Mgmt',
+                            'Maintenance',
+                            'Sales Mgmt',
+                            'Tenant Portal',
+                            'Owner Portal',
+                            'CRM Integration',
+                            'Facility Booking'
+                        ],
+                        datasets: [{
+                            label: 'Feature Modules',
+                            data: [1, 1, 1, 1, 1, 1, 1, 1],
+                            backgroundColor: [
+                                '#374151', // gray-700
+                                '#10B981', // green-500
+                                '#3B82F6', // blue-500
+                                '#8B5CF6', // violet-500
+                                '#10B981', // green-500 (Portal)
+                                '#3B82F6', // blue-500 (Portal)
+                                '#EC4899', // pink-500 (Integration)
+                                '#F59E0B'  // amber-500
+                            ],
+                            borderColor: '#fdfcf9',
+                            borderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    font: { size: 10 }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // --- Tabbed Interface Logic ---
+            const tabButtonsContainer = document.getElementById('tab-buttons');
+            const tabContents = document.getElementById('tab-contents');
+            
+            if (tabButtonsContainer && tabContents) {
+                const buttons = tabButtonsContainer.querySelectorAll('.tab-button');
+                const contents = tabContents.querySelectorAll('.tab-content');
+
+                tabButtonsContainer.addEventListener('click', function (e) {
+                    const targetButton = e.target.closest('.tab-button');
+                    if (!targetButton) return;
+
+                    const tabId = targetButton.dataset.tab;
+                    if (!tabId) return;
+
+                    buttons.forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    targetButton.classList.add('active');
+
+                    contents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            }
+
+            // --- Mobile Navigation ---
+            const mobileNav = document.getElementById('mobile-nav');
+            if (mobileNav) {
+                mobileNav.addEventListener('change', function() {
+                    window.location.hash = this.value;
+                });
+            }
+
+            // --- Scroll-Spy for Desktop Nav ---
+            const desktopNav = document.getElementById('desktop-nav');
+            if (desktopNav) {
+                const links = desktopNav.querySelectorAll('.nav-link');
+                const sections = document.querySelectorAll('main section');
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.id;
+                            links.forEach(link => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === `#${id}`) {
+                                    link.classList.add('active');
+                                }
+                            });
+                        }
+                    });
+                }, { rootMargin: "-50% 0px -50% 0px", threshold: 0.1 }); 
+
+                sections.forEach(section => {
+                    observer.observe(section);
+                });
+
+                // Smooth scroll for nav links
+                links.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href');
+                        document.querySelector(targetId).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    });
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

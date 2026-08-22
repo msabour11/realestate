@@ -1,0 +1,30 @@
+[
+  {
+    "doctype": "Role",
+    "role_name": "Real Estate Manager",
+    "desk_access": 1,
+    "is_custom": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "role_name": "Real Estate Sales",
+    "desk_access": 1,
+    "is_custom": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "role_name": "Real Estate Agent",
+    "desk_access": 1,
+    "is_custom": 1,
+    "disabled": 0
+  },
+  {
+    "doctype": "Role",
+    "role_name": "Property Manager",
+    "desk_access": 1,
+    "is_custom": 1,
+    "disabled": 0
+  }
+]

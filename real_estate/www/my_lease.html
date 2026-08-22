@@ -1,0 +1,67 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="portal-page">
+  <div class="hero text-center mb-6">
+    <h1 class="text-3xl font-bold">My Lease</h1>
+    <p class="text-gray-600">Track the details of your active lease agreement and recent invoices.</p>
+  </div>
+
+  {% if lease %}
+  <div class="grid gap-6 md:grid-cols-2">
+    <div class="card p-4 rounded border">
+      <h2 class="text-xl font-semibold mb-4">Lease Summary</h2>
+      <dl class="space-y-2 text-sm">
+        <div class="flex justify-between"><dt class="font-medium">Lease</dt><dd>{{ lease.name }}</dd></div>
+        <div class="flex justify-between"><dt class="font-medium">Property</dt><dd>{{ lease.property or "-" }}</dd></div>
+        <div class="flex justify-between"><dt class="font-medium">Unit</dt><dd>{{ lease.property_unit or "-" }}</dd></div>
+        <div class="flex justify-between"><dt class="font-medium">Lease Start</dt><dd>{{ frappe.format(lease.lease_start_date, {"fieldtype": "Date"}) }}</dd></div>
+        <div class="flex justify-between"><dt class="font-medium">Lease End</dt><dd>{{ frappe.format(lease.lease_end_date, {"fieldtype": "Date"}) }}</dd></div>
+        <div class="flex justify-between"><dt class="font-medium">Rent Amount</dt><dd>{{ frappe.format(lease.rent_amount, {"fieldtype": "Currency"}) }}</dd></div>
+        <div class="flex justify-between"><dt class="font-medium">Billing Cycle</dt><dd>{{ lease.rent_cycle or "Monthly" }}</dd></div>
+        <div class="flex justify-between"><dt class="font-medium">Status</dt><dd>{{ lease.status }}</dd></div>
+      </dl>
+    </div>
+
+    <div class="card p-4 rounded border">
+      <h2 class="text-xl font-semibold mb-4">Invoices</h2>
+      {% if invoices %}
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead>
+            <tr class="border-b">
+              <th class="text-left py-2">Invoice</th>
+              <th class="text-left py-2">Posting Date</th>
+              <th class="text-left py-2">Due Date</th>
+              <th class="text-right py-2">Total</th>
+              <th class="text-right py-2">Outstanding</th>
+              <th class="text-center py-2">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for invoice in invoices %}
+            <tr class="border-b">
+              <td class="py-2"><a href="{{ frappe.utils.get_url_to_form('Sales Invoice', invoice.name) }}" class="text-blue-600">{{ invoice.name }}</a></td>
+              <td class="py-2">{{ frappe.format(invoice.posting_date, {"fieldtype": "Date"}) }}</td>
+              <td class="py-2">{{ frappe.format(invoice.due_date, {"fieldtype": "Date"}) }}</td>
+              <td class="py-2 text-right">{{ frappe.format(invoice.grand_total, {"fieldtype": "Currency"}) }}</td>
+              <td class="py-2 text-right">{{ frappe.format(invoice.outstanding_amount, {"fieldtype": "Currency"}) }}</td>
+              <td class="py-2 text-center">{{ invoice.status }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="text-gray-600">No invoices found for this lease.</p>
+      {% endif %}
+    </div>
+  </div>
+  {% else %}
+  <div class="card p-6 text-center border rounded">
+    <h2 class="text-xl font-semibold mb-2">No Active Lease</h2>
+    <p class="text-gray-600">We couldn't find an active lease associated with your account. Please contact your property manager for assistance.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

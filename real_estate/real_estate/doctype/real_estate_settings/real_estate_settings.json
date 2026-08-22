@@ -1,0 +1,374 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "default_company",
+  "auto_create_customer",
+  "column_break_general",
+  "default_currency",
+  "vat_percentage",
+  "accounts_section",
+  "default_receivable_account",
+  "cheques_under_collection_account",
+  "column_break_accounts",
+  "default_bank_account",
+  "default_income_account",
+  "booking_fees_income_account",
+  "discount_allowed_account",
+  "cheque_settings_section",
+  "enable_cheque_management",
+  "auto_create_cheque_from_payment",
+  "column_break_cheque",
+  "cheque_naming_series",
+  "default_cheque_validity_days",
+  "booking_section",
+  "default_booking_validity_days",
+  "booking_amount_percentage",
+  "column_break_booking",
+  "auto_expire_bookings",
+  "send_booking_expiry_reminder",
+  "commission_section",
+  "default_commission_percentage",
+  "commission_on_booking",
+  "column_break_commission",
+  "commission_payment_terms",
+  "auto_create_commission",
+  "notifications_section",
+  "send_payment_reminders",
+  "payment_reminder_days",
+  "enable_daily_popup",
+  "column_break_notifications",
+  "send_handover_notifications",
+  "handover_notification_days",
+  "send_email_reminders",
+  "notification_recipients_section",
+  "notification_recipients",
+  "numbering_section",
+  "project_naming_series",
+  "booking_naming_series",
+  "sale_agreement_naming_series",
+  "column_break_numbering",
+  "commission_naming_series",
+  "lease_naming_series"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "General Settings"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "default": "1",
+   "description": "Automatically create customer when booking is submitted",
+   "fieldname": "auto_create_customer",
+   "fieldtype": "Check",
+   "label": "Auto Create Customer from Booking"
+  },
+  {
+   "fieldname": "column_break_general",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "label": "Default Currency",
+   "options": "Currency"
+  },
+  {
+   "default": "15",
+   "fieldname": "vat_percentage",
+   "fieldtype": "Percent",
+   "label": "Default VAT %"
+  },
+  {
+   "fieldname": "accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Accounts Configuration"
+  },
+  {
+   "fieldname": "default_receivable_account",
+   "fieldtype": "Link",
+   "label": "Default Receivable Account",
+   "options": "Account",
+   "description": "Account for customer receivables"
+  },
+  {
+   "fieldname": "cheques_under_collection_account",
+   "fieldtype": "Link",
+   "label": "Cheques Under Collection Account",
+   "options": "Account",
+   "description": "Account for cheques pending collection"
+  },
+  {
+   "fieldname": "column_break_accounts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_bank_account",
+   "fieldtype": "Link",
+   "label": "Default Bank Account",
+   "options": "Account",
+   "description": "Default bank account for collected payments"
+  },
+  {
+   "fieldname": "default_income_account",
+   "fieldtype": "Link",
+   "label": "Default Income Account",
+   "options": "Account",
+   "description": "Account for property sales income"
+  },
+  {
+   "fieldname": "booking_fees_income_account",
+   "fieldtype": "Link",
+   "label": "Booking Fees Income Account",
+   "options": "Account",
+   "description": "Income account for facility booking fees"
+  },
+  {
+   "fieldname": "discount_allowed_account",
+   "fieldtype": "Link",
+   "label": "Discount Allowed Account",
+   "options": "Account",
+   "description": "Expense account for discounts given to customers"
+  },
+  {
+   "fieldname": "cheque_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Cheque Management Settings"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_cheque_management",
+   "fieldtype": "Check",
+   "label": "Enable Cheque Management"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_create_cheque_from_payment",
+   "fieldtype": "Check",
+   "label": "Auto Create Cheque from Payment Entry",
+   "depends_on": "enable_cheque_management"
+  },
+  {
+   "fieldname": "column_break_cheque",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "CHQ-.YYYY.-",
+   "fieldname": "cheque_naming_series",
+   "fieldtype": "Data",
+   "label": "Cheque Naming Series"
+  },
+  {
+   "default": "90",
+   "fieldname": "default_cheque_validity_days",
+   "fieldtype": "Int",
+   "label": "Default Cheque Validity (Days)"
+  },
+  {
+   "fieldname": "booking_section",
+   "fieldtype": "Section Break",
+   "label": "Booking Settings"
+  },
+  {
+   "default": "30",
+   "fieldname": "default_booking_validity_days",
+   "fieldtype": "Int",
+   "label": "Default Booking Validity (Days)"
+  },
+  {
+   "default": "5",
+   "fieldname": "booking_amount_percentage",
+   "fieldtype": "Percent",
+   "label": "Default Booking Amount %"
+  },
+  {
+   "fieldname": "column_break_booking",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_expire_bookings",
+   "fieldtype": "Check",
+   "label": "Auto Expire Bookings"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_booking_expiry_reminder",
+   "fieldtype": "Check",
+   "label": "Send Booking Expiry Reminder"
+  },
+  {
+   "fieldname": "commission_section",
+   "fieldtype": "Section Break",
+   "label": "Commission Settings"
+  },
+  {
+   "default": "2",
+   "fieldname": "default_commission_percentage",
+   "fieldtype": "Percent",
+   "label": "Default Commission %"
+  },
+  {
+   "default": "0",
+   "fieldname": "commission_on_booking",
+   "fieldtype": "Check",
+   "label": "Calculate Commission on Booking"
+  },
+  {
+   "fieldname": "column_break_commission",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "On Sale",
+   "fieldname": "commission_payment_terms",
+   "fieldtype": "Select",
+   "label": "Commission Payment Terms",
+   "options": "On Sale\nOn Full Payment\nOn Handover"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_create_commission",
+   "fieldtype": "Check",
+   "label": "Auto Create Commission on Sale"
+  },
+  {
+   "fieldname": "notifications_section",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_payment_reminders",
+   "fieldtype": "Check",
+   "label": "Send Payment Reminders"
+  },
+  {
+   "default": "7",
+   "fieldname": "payment_reminder_days",
+   "fieldtype": "Int",
+   "label": "Days Before Due Date"
+  },
+  {
+   "fieldname": "column_break_notifications",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_handover_notifications",
+   "fieldtype": "Check",
+   "label": "Send Handover Notifications"
+  },
+  {
+   "default": "30",
+   "fieldname": "handover_notification_days",
+   "fieldtype": "Int",
+   "label": "Days Before Handover"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_email_reminders",
+   "fieldtype": "Check",
+   "label": "Send Email Reminders",
+   "description": "Send email notifications in addition to system notifications"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_daily_popup",
+   "fieldtype": "Check",
+   "label": "Enable Daily Popup",
+   "description": "Show popup with upcoming installments when users open the system"
+  },
+  {
+   "fieldname": "notification_recipients_section",
+   "fieldtype": "Section Break",
+   "label": "Notification Recipients",
+   "description": "Users who will receive payment reminder notifications"
+  },
+  {
+   "fieldname": "notification_recipients",
+   "fieldtype": "Table",
+   "label": "Recipients",
+   "options": "Notification Recipient"
+  },
+  {
+   "fieldname": "numbering_section",
+   "fieldtype": "Section Break",
+   "label": "Naming Series"
+  },
+  {
+   "default": "PROJ-.YYYY.-",
+   "fieldname": "project_naming_series",
+   "fieldtype": "Data",
+   "label": "Project Naming Series"
+  },
+  {
+   "default": "BKG-.YYYY.-",
+   "fieldname": "booking_naming_series",
+   "fieldtype": "Data",
+   "label": "Booking Naming Series"
+  },
+  {
+   "default": "PSA-.YYYY.-",
+   "fieldname": "sale_agreement_naming_series",
+   "fieldtype": "Data",
+   "label": "Sale Agreement Naming Series"
+  },
+  {
+   "fieldname": "column_break_numbering",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "COM-.YYYY.-",
+   "fieldname": "commission_naming_series",
+   "fieldtype": "Data",
+   "label": "Commission Naming Series"
+  },
+  {
+   "default": "LEASE-.YYYY.-",
+   "fieldname": "lease_naming_series",
+   "fieldtype": "Data",
+   "label": "Lease Naming Series"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Real Estate Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Sales Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

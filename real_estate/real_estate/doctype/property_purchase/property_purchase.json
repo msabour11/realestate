@@ -1,0 +1,511 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2024-12-12 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "purchase_info_section",
+  "naming_series",
+  "purchase_type",
+  "purchase_date",
+  "company",
+  "column_break_info",
+  "status",
+  "property_unit",
+  "original_sale_agreement",
+  "seller_section",
+  "seller_type",
+  "seller_name",
+  "seller_id_number",
+  "column_break_seller",
+  "supplier",
+  "seller_contact",
+  "seller_address",
+  "property_details_section",
+  "unit_name",
+  "unit_type",
+  "location",
+  "column_break_property",
+  "square_footage",
+  "built_up_area",
+  "bedrooms",
+  "bathrooms",
+  "property_address_section",
+  "property_address",
+  "city",
+  "district",
+  "column_break_address",
+  "country",
+  "coordinates",
+  "pricing_section",
+  "purchase_price",
+  "registration_fees",
+  "legal_fees",
+  "column_break_pricing",
+  "commission_amount",
+  "other_costs",
+  "total_cost",
+  "payment_section",
+  "payment_mode",
+  "payment_terms_template",
+  "column_break_payment",
+  "paid_amount",
+  "outstanding_amount",
+  "payment_schedule_section",
+  "payment_schedule",
+  "accounting_section",
+  "purchase_invoice",
+  "asset_account",
+  "column_break_accounting",
+  "cost_center",
+  "target_project",
+  "created_property_unit",
+  "documents_section",
+  "title_deed",
+  "purchase_contract",
+  "attachments",
+  "notes_section",
+  "notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "purchase_info_section",
+   "fieldtype": "Section Break",
+   "label": "Purchase Information"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PP-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "purchase_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Purchase Type",
+   "options": "External Purchase\nBuyback\nAuction Purchase\nForeclosure Purchase",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Purchase Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_info",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nPending Approval\nApproved\nCompleted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.purchase_type=='Buyback'",
+   "description": "Select the property unit being bought back",
+   "fieldname": "property_unit",
+   "fieldtype": "Link",
+   "label": "Property Unit (Buyback)",
+   "mandatory_depends_on": "eval:doc.purchase_type=='Buyback'",
+   "options": "Property Unit"
+  },
+  {
+   "depends_on": "eval:doc.purchase_type=='Buyback'",
+   "description": "Original sale agreement for buyback reference",
+   "fieldname": "original_sale_agreement",
+   "fieldtype": "Link",
+   "label": "Original Sale Agreement",
+   "options": "Property Sale Agreement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "seller_section",
+   "fieldtype": "Section Break",
+   "label": "Seller Information"
+  },
+  {
+   "default": "Individual",
+   "fieldname": "seller_type",
+   "fieldtype": "Select",
+   "label": "Seller Type",
+   "options": "Individual\nCompany\nGovernment\nBank\nAuction House",
+   "reqd": 1
+  },
+  {
+   "fieldname": "seller_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Seller Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "seller_id_number",
+   "fieldtype": "Data",
+   "label": "Seller ID/Registration Number"
+  },
+  {
+   "fieldname": "column_break_seller",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Link to Supplier for accounting purposes",
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier (for Accounting)",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "seller_contact",
+   "fieldtype": "Data",
+   "label": "Seller Contact"
+  },
+  {
+   "fieldname": "seller_address",
+   "fieldtype": "Small Text",
+   "label": "Seller Address"
+  },
+  {
+   "depends_on": "eval:doc.purchase_type!='Buyback'",
+   "fieldname": "property_details_section",
+   "fieldtype": "Section Break",
+   "label": "Property Details"
+  },
+  {
+   "depends_on": "eval:doc.purchase_type!='Buyback'",
+   "fieldname": "unit_name",
+   "fieldtype": "Data",
+   "label": "Property/Unit Name",
+   "mandatory_depends_on": "eval:doc.purchase_type!='Buyback'"
+  },
+  {
+   "fieldname": "unit_type",
+   "fieldtype": "Link",
+   "label": "Unit Type",
+   "options": "Unit Type"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location/Area"
+  },
+  {
+   "fieldname": "column_break_property",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "square_footage",
+   "fieldtype": "Float",
+   "label": "Total Area (sqm)"
+  },
+  {
+   "default": "0",
+   "fieldname": "built_up_area",
+   "fieldtype": "Float",
+   "label": "Built-up Area (sqm)"
+  },
+  {
+   "default": "0",
+   "fieldname": "bedrooms",
+   "fieldtype": "Int",
+   "label": "Bedrooms"
+  },
+  {
+   "default": "0",
+   "fieldname": "bathrooms",
+   "fieldtype": "Int",
+   "label": "Bathrooms"
+  },
+  {
+   "depends_on": "eval:doc.purchase_type!='Buyback'",
+   "fieldname": "property_address_section",
+   "fieldtype": "Section Break",
+   "label": "Property Address"
+  },
+  {
+   "fieldname": "property_address",
+   "fieldtype": "Small Text",
+   "label": "Full Address"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "district",
+   "fieldtype": "Data",
+   "label": "District"
+  },
+  {
+   "fieldname": "column_break_address",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Egypt",
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "coordinates",
+   "fieldtype": "Geolocation",
+   "label": "GPS Coordinates"
+  },
+  {
+   "fieldname": "pricing_section",
+   "fieldtype": "Section Break",
+   "label": "Pricing & Costs"
+  },
+  {
+   "fieldname": "purchase_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Purchase Price",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "registration_fees",
+   "fieldtype": "Currency",
+   "label": "Registration Fees"
+  },
+  {
+   "default": "0",
+   "fieldname": "legal_fees",
+   "fieldtype": "Currency",
+   "label": "Legal Fees"
+  },
+  {
+   "fieldname": "column_break_pricing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "commission_amount",
+   "fieldtype": "Currency",
+   "label": "Broker Commission"
+  },
+  {
+   "default": "0",
+   "fieldname": "other_costs",
+   "fieldtype": "Currency",
+   "label": "Other Costs"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payment_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Details"
+  },
+  {
+   "default": "Cash",
+   "fieldname": "payment_mode",
+   "fieldtype": "Select",
+   "label": "Payment Mode",
+   "options": "Cash\nBank Transfer\nInstallments\nMixed",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.payment_mode=='Installments' || doc.payment_mode=='Mixed'",
+   "fieldname": "payment_terms_template",
+   "fieldtype": "Link",
+   "label": "Payment Terms Template",
+   "options": "Payment Terms Template"
+  },
+  {
+   "fieldname": "column_break_payment",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "label": "Paid Amount"
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Outstanding Amount",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.payment_mode=='Installments' || doc.payment_mode=='Mixed'",
+   "fieldname": "payment_schedule_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Schedule"
+  },
+  {
+   "fieldname": "payment_schedule",
+   "fieldtype": "Table",
+   "label": "Payment Schedule",
+   "options": "Payment Schedule"
+  },
+  {
+   "fieldname": "accounting_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "label": "Purchase Invoice",
+   "options": "Purchase Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "asset_account",
+   "fieldtype": "Link",
+   "label": "Property Asset Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_accounting",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "description": "Optionally assign to a project after purchase",
+   "fieldname": "target_project",
+   "fieldtype": "Link",
+   "label": "Assign to Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "created_property_unit",
+   "fieldtype": "Link",
+   "label": "Created Property Unit",
+   "options": "Property Unit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "title_deed",
+   "fieldtype": "Attach",
+   "label": "Title Deed"
+  },
+  {
+   "fieldname": "purchase_contract",
+   "fieldtype": "Attach",
+   "label": "Purchase Contract"
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Attach",
+   "label": "Additional Attachments"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Property Purchase",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-12-12 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Property Purchase",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Real Estate Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "seller_name",
+ "track_changes": 1
+}

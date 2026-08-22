@@ -1,0 +1,63 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="portal-page">
+  <div class="hero text-center mb-6">
+    <h1 class="text-3xl font-bold">My Properties</h1>
+    <p class="text-gray-600">Review property performance, occupancy status, and recent financials.</p>
+  </div>
+
+  {% if properties %}
+  <div class="space-y-6">
+    {% for entry in properties %}
+    <div class="card border rounded p-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+        <div>
+          <h2 class="text-2xl font-semibold">{{ entry.property.property_name }}</h2>
+          <p class="text-gray-600">Type: {{ entry.property.property_type }}</p>
+        </div>
+        <div class="mt-4 md:mt-0">
+          <p class="text-sm text-gray-600">Recent 90-day Income</p>
+          <p class="text-xl font-semibold">{{ frappe.format(entry.recent_income, {"fieldtype": "Currency"}) }}</p>
+        </div>
+        <div class="mt-4 md:mt-0">
+          <p class="text-sm text-gray-600">Recent 90-day Expenses</p>
+          <p class="text-xl font-semibold">{{ frappe.format(entry.recent_expense, {"fieldtype": "Currency"}) }}</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm border rounded">
+          <thead>
+            <tr class="border-b bg-gray-50">
+              <th class="text-left py-2 px-3">Unit</th>
+              <th class="text-left py-2 px-3">Status</th>
+              <th class="text-left py-2 px-3">Current Tenant</th>
+              <th class="text-right py-2 px-3">Market Rent</th>
+              <th class="text-right py-2 px-3">Sale Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for unit in entry.units %}
+            <tr class="border-b">
+              <td class="py-2 px-3">{{ unit.name }}</td>
+              <td class="py-2 px-3">{{ unit.status }}</td>
+              <td class="py-2 px-3">{{ unit.current_tenant or "-" }}</td>
+              <td class="py-2 px-3 text-right">{{ frappe.format(unit.market_rent, {"fieldtype": "Currency"}) }}</td>
+              <td class="py-2 px-3 text-right">{{ frappe.format(unit.sale_price, {"fieldtype": "Currency"}) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card p-6 text-center border rounded">
+    <h2 class="text-xl font-semibold mb-2">No Properties Found</h2>
+    <p class="text-gray-600">It looks like no properties are linked to your account.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

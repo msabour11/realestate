@@ -1,0 +1,5 @@
+include requirements.txt
+include README.md
+include license.txt
+recursive-include real_estate *.json *.md *.txt *.py *.html *.css *.js *.vue *.png *.jpg *.jpeg *.svg *.eot *.woff *.woff2 *.ttf *.mp3 *.mp4
+recursive-exclude * *.pyc

@@ -1,0 +1,115 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="portal-page">
+  <div class="hero text-center mb-6">
+    <h1 class="text-3xl font-bold">Book a Facility</h1>
+    <p class="text-gray-600">Choose a facility and schedule your preferred time slot.</p>
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-3">
+    <div class="md:col-span-1">
+      <div class="card p-4 border rounded">
+        <h2 class="text-xl font-semibold mb-4">Available Facilities</h2>
+        {% if facilities %}
+        <ul class="space-y-3 text-sm">
+          {% for facility in facilities %}
+          <li class="border p-3 rounded">
+            <h3 class="font-semibold">{{ facility.facility_name }}</h3>
+            <p class="text-gray-600">Property: {{ facility.property }}</p>
+            <p class="text-gray-600">Company: {{ facility.company }}</p>
+            <p class="text-gray-600">Booking Fee: {{ frappe.format(facility.booking_fee, {"fieldtype": "Currency"}) }}</p>
+            <button class="btn btn-primary btn-sm mt-2" data-facility="{{ facility.name }}">Select</button>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-gray-600">No facilities available at the moment.</p>
+        {% endif %}
+      </div>
+
+      <div class="card p-4 border rounded mt-6">
+        <h2 class="text-xl font-semibold mb-4">Create Booking</h2>
+        <form id="booking-form" class="space-y-3">
+          <div>
+            <label class="block text-sm font-medium">Facility</label>
+            <input type="text" id="facility" name="facility" class="form-control" readonly required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Start Time</label>
+            <input type="datetime-local" id="start_time" name="start_time" class="form-control" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium">End Time</label>
+            <input type="datetime-local" id="end_time" name="end_time" class="form-control" required>
+          </div>
+          <div>
+            <label class="block text-sm font-medium">Notes</label>
+            <textarea id="notes" name="notes" class="form-control" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Submit Booking</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="md:col-span-2">
+      <div class="card p-4 border rounded">
+        <h2 class="text-xl font-semibold mb-4">Booking Calendar</h2>
+        <div id="facility-calendar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const events = JSON.parse('{{ events_json | default("[]") | safe }}');
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const selectButtons = document.querySelectorAll('[data-facility]');
+    const facilityInput = document.getElementById('facility');
+
+    selectButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        facilityInput.value = btn.dataset.facility;
+      });
+    });
+
+    const form = document.getElementById('booking-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!facilityInput.value) {
+        frappe.msgprint(__('Please select a facility before submitting.'));
+        return;
+      }
+
+      try {
+        const result = await frappe.call({
+          method: 'real_estate.real_estate.www.book_facility.create_facility_booking',
+          args: {
+            facility: facilityInput.value,
+            start_time: document.getElementById('start_time').value,
+            end_time: document.getElementById('end_time').value,
+            notes: document.getElementById('notes').value,
+          },
+        });
+        frappe.msgprint(result.message);
+        window.location.reload();
+      } catch (error) {
+        console.error(error);
+      }
+    });
+
+    const calendarEl = document.getElementById('facility-calendar');
+    if (calendarEl && window.FullCalendar) {
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        height: 600,
+        events: events,
+      });
+      calendar.render();
+    } else {
+      calendarEl.innerHTML = '<p class="text-gray-600">Calendar library not loaded.</p>';
+    }
+  });
+</script>
+{% endblock %}

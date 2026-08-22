@@ -1,0 +1,448 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:unit_id",
+ "creation": "2025-11-09 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_info_section",
+  "unit_id",
+  "unit_name",
+  "unit_name_arabic",
+  "column_break_basic",
+  "property",
+  "project",
+  "status",
+  "unit_image",
+  "unit_details_section",
+  "unit_type",
+  "unit_model",
+  "building",
+  "floor_number",
+  "column_break_details",
+  "bedrooms",
+  "bathrooms",
+  "balconies",
+  "parking_spaces",
+  "section_break_specs",
+  "square_footage",
+  "built_up_area",
+  "carpet_area",
+  "column_break_specs",
+  "garden_area",
+  "terrace_area",
+  "view_type",
+  "facing_direction",
+  "pricing_section",
+  "sale_price",
+  "price_per_sqm",
+  "market_rent",
+  "column_break_pricing",
+  "original_price",
+  "discount_amount",
+  "price_includes_vat",
+  "total_maintenance_cost",
+  "section_break_tenancy",
+  "current_tenant",
+  "current_lease_agreement",
+  "reserved_by",
+  "column_break_tenancy",
+  "current_buyer",
+  "sale_agreement",
+  "handover_date",
+  "features_section",
+  "features",
+  "attachments_section",
+  "floor_plan",
+  "unit_documents",
+  "description_section",
+  "description",
+  "description_arabic"
+ ],
+ "fields": [
+  {
+   "fieldname": "basic_info_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "unit_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "unit_name",
+   "fieldtype": "Data",
+   "label": "Unit Name"
+  },
+  {
+   "fieldname": "unit_name_arabic",
+   "fieldtype": "Data",
+   "label": "Unit Name (Arabic)"
+  },
+  {
+   "fieldname": "column_break_basic",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Property",
+   "options": "Property"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "default": "Available",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Available\nReserved\nSold\nSold (Pending Handover)\nOccupied\nRented\nUnder Maintenance\nBlocked\nNot for Sale"
+  },
+  {
+   "fieldname": "unit_image",
+   "fieldtype": "Attach Image",
+   "label": "Unit Image"
+  },
+  {
+   "fieldname": "unit_details_section",
+   "fieldtype": "Section Break",
+   "label": "Unit Details"
+  },
+  {
+   "fieldname": "unit_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Unit Type",
+   "options": "Unit Type"
+  },
+  {
+   "fieldname": "unit_model",
+   "fieldtype": "Data",
+   "label": "Unit Model"
+  },
+  {
+   "fieldname": "building",
+   "fieldtype": "Data",
+   "label": "Building/Block"
+  },
+  {
+   "fieldname": "floor_number",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Floor Number"
+  },
+  {
+   "fieldname": "column_break_details",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "bedrooms",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Bedrooms"
+  },
+  {
+   "default": "0",
+   "fieldname": "bathrooms",
+   "fieldtype": "Int",
+   "label": "Bathrooms"
+  },
+  {
+   "default": "0",
+   "fieldname": "balconies",
+   "fieldtype": "Int",
+   "label": "Balconies"
+  },
+  {
+   "default": "0",
+   "fieldname": "parking_spaces",
+   "fieldtype": "Int",
+   "label": "Parking Spaces"
+  },
+  {
+   "fieldname": "section_break_specs",
+   "fieldtype": "Section Break",
+   "label": "Area Specifications"
+  },
+  {
+   "default": "0",
+   "fieldname": "square_footage",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Total Area (sqm)"
+  },
+  {
+   "default": "0",
+   "fieldname": "built_up_area",
+   "fieldtype": "Float",
+   "label": "Built-up Area (sqm)"
+  },
+  {
+   "default": "0",
+   "fieldname": "carpet_area",
+   "fieldtype": "Float",
+   "label": "Carpet Area (sqm)"
+  },
+  {
+   "fieldname": "column_break_specs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "garden_area",
+   "fieldtype": "Float",
+   "label": "Garden Area (sqm)"
+  },
+  {
+   "default": "0",
+   "fieldname": "terrace_area",
+   "fieldtype": "Float",
+   "label": "Terrace Area (sqm)"
+  },
+  {
+   "fieldname": "view_type",
+   "fieldtype": "Select",
+   "label": "View Type",
+   "options": "\nSea View\nGarden View\nPool View\nCity View\nStreet View\nCommunity View\nPark View"
+  },
+  {
+   "fieldname": "facing_direction",
+   "fieldtype": "Select",
+   "label": "Facing Direction",
+   "options": "\nNorth\nSouth\nEast\nWest\nNorth-East\nNorth-West\nSouth-East\nSouth-West"
+  },
+  {
+   "fieldname": "pricing_section",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "default": "0",
+   "fieldname": "sale_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Sale Price",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "price_per_sqm",
+   "fieldtype": "Currency",
+   "label": "Price per sqm",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "market_rent",
+   "fieldtype": "Currency",
+   "label": "Market Rent",
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_pricing",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "original_price",
+   "fieldtype": "Currency",
+   "label": "Original Price",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "discount_amount",
+   "fieldtype": "Currency",
+   "label": "Discount Amount",
+   "options": "currency"
+  },
+  {
+   "default": "0",
+   "fieldname": "price_includes_vat",
+   "fieldtype": "Check",
+   "label": "Price Includes VAT"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_maintenance_cost",
+   "fieldtype": "Currency",
+   "label": "Total Maintenance Cost",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_tenancy",
+   "fieldtype": "Section Break",
+   "label": "Occupancy"
+  },
+  {
+   "fieldname": "current_tenant",
+   "fieldtype": "Link",
+   "label": "Current Tenant",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_lease_agreement",
+   "fieldtype": "Link",
+   "label": "Current Lease Agreement",
+   "options": "Lease Agreement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reserved_by",
+   "fieldtype": "Link",
+   "label": "Reserved By",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_tenancy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_buyer",
+   "fieldtype": "Link",
+   "label": "Current Buyer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sale_agreement",
+   "fieldtype": "Link",
+   "label": "Sale Agreement",
+   "options": "Property Sale Agreement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "handover_date",
+   "fieldtype": "Date",
+   "label": "Expected Handover Date"
+  },
+  {
+   "fieldname": "features_section",
+   "fieldtype": "Section Break",
+   "label": "Features"
+  },
+  {
+   "fieldname": "features",
+   "fieldtype": "Table",
+   "label": "Features",
+   "options": "Property Feature"
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments"
+  },
+  {
+   "fieldname": "floor_plan",
+   "fieldtype": "Attach",
+   "label": "Floor Plan"
+  },
+  {
+   "fieldname": "unit_documents",
+   "fieldtype": "Attach",
+   "label": "Documents"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description_arabic",
+   "fieldtype": "Text Editor",
+   "label": "Description (Arabic)"
+  }
+ ],
+ "image_field": "unit_image",
+ "index_web_pages_for_search": 1,
+ "is_submittable": 0,
+ "links": [
+  {
+   "link_doctype": "Unit Booking",
+   "link_fieldname": "unit"
+  },
+  {
+   "link_doctype": "Property Sale Agreement",
+   "link_fieldname": "property_unit"
+  },
+  {
+   "link_doctype": "Lease Agreement",
+   "link_fieldname": "property_unit"
+  }
+ ],
+ "modified": "2025-11-09 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "Property Unit",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  }
+ ],
+ "quick_entry": 0,
+ "search_fields": "unit_id, property, project, status, unit_type",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "unit_id",
+ "track_changes": 1
+}

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive PRD | ERPNext Real Estate App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: "Calm Harmony" - A warm, neutral palette using beige, slate, and subtle green accents. -->
+    
+    <!-- Application Structure Plan: The SPA is structured as a "scrolling dashboard" or "interactive one-page document." 
+    - A sticky sidebar (desktop) / top-bar (mobile) navigation allows users to jump directly to any major section (Intro, Personas, Features, etc.).
+    - This structure is user-friendly for a text-heayy document like a PRD, as it provides both a linear reading experience and random-access for users who only want to reference a specific section.
+    - Key Interactions:
+        1. Scroll-spy highlighting for the active navigation link.
+        2. A tabbed interface for the "Core Features" section, allowing users to explore each of the 8 modules without being overwhelmed by a single long page.
+        3. A Chart.js visualization provides a high-level summary of the feature breakdown.
+    - This design prioritizes scannability and quick reference, which is the primary way users interact with a PRD after the initial read-through. -->
+
+    <!-- Visualization & Content Choices:
+    - Report Info: 8 Core Feature Modules. Goal: Show high-level composition. Viz/Presentation: Donut Chart. Interaction: Hover for tooltips. Justification: Visually breaks down the 8 modules into "Core DocTypes" vs. "Portal/Integration" modules, making the app's scope immediately clear. Library: Chart.js.
+    - Report Info: User Personas. Goal: Introduce stakeholders. Viz/Presentation: Grid of "Persona Cards". Interaction: None (static display). Justification: More visually engaging and scannable than a simple list or table. Library: HTML/Tailwind.
+    - Report Info: Core Features (Modules 1-8). Goal: Detail the specific features. Viz/Presentation: Tabbed Interface. Interaction: Click tabs to reveal module content. Justification: This is the most critical design choice. It prevents an overwhelmingly long page and organizes complex information into digestible, user-selectable chunks. Library: HTML/Tailwind/JS.
+    - Report Info: Core Integrations / NFRs. Goal: Inform on technicals. Viz/Presentation: Styled lists. Interaction: None. Justification: Simple, clear presentation for list-based data. Library: HTML/Tailwind.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfcf9; /* Warm Neutral Background */
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px; /* Max width for donut chart */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Responsive height */
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            @apply block w-full px-4 py-2 text-left text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-200 hover:text-gray-900 transition-colors duration-150;
+        }
+        .nav-link.active {
+            @apply bg-gray-800 text-white shadow-sm;
+        }
+        .tab-button {
+            @apply px-4 py-2 text-sm font-medium rounded-md transition-colors duration-150;
+        }
+        .tab-button.active {
+            @apply bg-gray-800 text-white;
+        }
+        .tab-button:not(.active) {
+            @apply text-gray-600 hover:bg-gray-200;
+        }
+        .tab-content {
+            @apply hidden;
+        }
+        .tab-content.active {
+            @apply block;
+        }
+        .card {
+            @apply bg-white p-6 rounded-xl shadow-sm border border-gray-100;
+        }
+        .doc-type-tag {
+            @apply inline-block bg-blue-100 text-blue-800 text-xs font-mono font-bold px-2 py-1 rounded-md;
+        }
+        .key-field-tag {
+            @apply inline-block bg-gray-100 text-gray-700 text-xs font-mono font-semibold px-2 py-1 rounded;
+        }
+        .portal-tag {
+            @apply inline-block bg-green-100 text-green-800 text-xs font-mono font-bold px-2 py-1 rounded-md;
+        }
+        .integration-tag {
+            @apply inline-block bg-purple-100 text-purple-800 text-xs font-mono font-bold px-2 py-1 rounded-md;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="relative min-h-screen md:flex">
+        
+        <nav class="sticky top-0 h-screen bg-gray-100 border-r border-gray-200 w-64 p-5 hidden md:block">
+            <h2 class="text-lg font-bold text-gray-900 mb-1">ERPNext Real Estate</h2>
+            <p class="text-xs text-gray-500 mb-6">Interactive PRD (v1.1)</p>
+            <ul class="space-y-2" id="desktop-nav">
+                <li><a href="#introduction" class="nav-link active">Introduction</a></li>
+                <li><a href="#personas" class="nav-link">User Personas</a></li>
+                <li><a href="#overview" class="nav-link">Feature Overview</a></li>
+                <li><a href="#features" class="nav-link">Core Features</a></li>
+                <li><a href="#integrations" class="nav-link">Core Integrations</a></li>
+                <li><a href="#nfrs" class="nav-link">Non-Functional</a></li>
+            </ul>
+        </nav>
+
+        <nav class="md:hidden sticky top-0 bg-white shadow-sm z-10 p-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-bold text-gray-900">ERPNext Real Estate PRD</h2>
+                <select id="mobile-nav" class="border-gray-300 rounded-md shadow-sm text-sm">
+                    <option value="#introduction">Introduction</option>
+                    <option value="#personas">User Personas</option>
+                    <option value="#overview">Feature Overview</option>
+                    <option value="#features">Core Features</option>
+                    <option value="#integrations">Core Integrations</option>
+                    <option value="#nfrs">Non-Functional</option>
+                </select>
+            </div>
+        </nav>
+
+        <main class="flex-1 p-6 md:p-10 max-w-7xl mx-auto">
+            
+            <section id="introduction" class="mb-12 scroll-m-20">
+                <h1 class="text-4xl font-bold text-gray-900 mb-6">Product Requirements Document</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">1.1 Problem Statement</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            Standard ERPNext effectively manages core business functions like accounting, CRM, and sales. However, it lacks the specialized tools required for end-to-end real estate and property management. Currently, real estate companies must use disconnected systems, creating data silos, manual data entry, errors, and preventing a unified view of property performance.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-xl font-semibold mb-3">1.2 Solution Vision</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            This custom app will create a unified "Real Estate Management" module within ERPNext. It will manage the complete lifecycle of a property—from acquisition and listing, through lease or sale, to ongoing maintenance, tenant services, and owner reporting, providing a single source of truth for all real estate operations.
+                        </p>
+                    </div>
+                    <div class="card col-span-1 md:col-span-2">
+                        <h3 class="text-xl font-semibold mb-3">1.3 Goals & Objectives</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li>**Goal 1:** Consolidate all real estate operations onto a single platform.</li>
+                            <li>**Goal 2:** Automate repetitive financial tasks, such as rent invoicing and payment tracking.</li>
+                            <li>**Goal 3:** Provide 360-degree visibility into property portfolio performance, including occupancy, profitability, and maintenance costs.</li>
+                            <li>**Goal 4:** Enhance tenant, buyer, and owner relationship management by linking all interactions to a central record and providing self-service portals.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="personas" class="mb-12 scroll-m-20">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">2. User Personas</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    This introductory section outlines the key stakeholders who will use the application. Understanding their needs is crucial to building effective features.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Priya</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">Property Manager</p>
+                        <p class="text-gray-700">Needs to track lease agreements, automate rent collection, manage maintenance requests, and report financials to owners.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Samir</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">Sales Agent / Broker</p>
+                        <p class="text-gray-700">Needs a central database of available units, a clear view of leads from the CRM, and a simple way to process contracts.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Anand</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">Accounts Executive</p>
+                        <p class="text-gray-700">Needs to see expected rent payments, track expenses against properties, and manage security deposit refunds.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Dev</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">Real Estate Developer</p>
+                        <p class="text-gray-700">Needs to track unit status in new projects, manage buyer payment plans, and oversee project-related expenses.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Tanya</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">Tenant</p>
+                        <p class="text-gray-700">Needs a simple way to pay rent online, submit maintenance requests, and book building facilities.</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-lg font-semibold text-gray-900">Omar</h4>
+                        <p class="text-sm font-medium text-gray-500 mb-3">Property Owner</p>
+                        <p class="text-gray-700">Needs a dashboard to see the financial performance (income, expenses, occupancy) of his properties.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="overview" class="mb-12 scroll-m-20">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">3. Feature Overview</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    The application is built around 8 core modules. This chart visualizes the high-level breakdown of these modules, separating core data structures (DocTypes) from portal and integration-focused modules.
+                </p>
+                <div class="card">
+                    <h3 class="text-xl font-semibold text-center mb-4">Module Type Breakdown (8 Total)</h3>
+                    <div class="chart-container">
+                        <canvas id="moduleChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" class="mb-12 scroll-m-20">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">4. Core Features (V1.0)</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    This section details the 8 core modules of the application. Use the tabs below to explore the DocTypes, key fields, and logic for each module.
+                </p>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                    <div class="flex flex-wrap gap-2 border-b border-gray-200 pb-4 mb-6" id="tab-buttons">
+                        <button class="tab-button active" data-tab="module1">M1: Property & Unit Mgmt</button>
+                        <button class="tab-button" data-tab="module2">M2: Lease Mgmt</button>
+                        <button class="tab-button" data-tab="module3">M3: Maintenance</button>
+                        <button class="tab-button" data-tab="module4">M4: Sales Mgmt</button>
+                        <button class="tab-button" data-tab="module5">M5: Tenant Portal</button>
+                        <button class="tab-button" data-tab="module6">M6: Owner Portal</button>
+                        <button class="tab-button" data-tab="module7">M7: CRM Integration</button>
+                        <button class="tab-button" data-tab="module8">M8: Facility Booking</button>
+                    </div>
+
+                    <div id="tab-contents">
+                        <div class="tab-content active" id="module1">
+                            <h3 class="text-2xl font-semibold mb-4">Module 1: Property & Unit Management</h3>
+                            <p class="text-gray-600 mb-6">This module forms the core asset database, defining the physical properties and the individual units within them.</p>
+                            
+                            <h4 class="text-lg font-semibold">DocType: <span class="doc-type-tag">Property</span></h4>
+                            <p class="text-sm mb-4">Represents a main building, compound, or plot of land.</p>
+                            <p class="font-medium mb-2">Key Fields:</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="key-field-tag">Property Name</span>
+                                <span class="key-field-tag">Property Type</span>
+                                <span class="key-field-tag">Address</span>
+                                <span class="key-field-tag">Property Manager</span>
+                                <span class="key-field-tag">Property Owner</span>
+                                <span class="key-field-tag">Amenities (Child Table)</span>
+                                <span class="key-field-tag">Attachments</span>
+                            </div>
+                            
+                            <h4 class="text-lg font-semibold mt-6">DocType: <span class="doc-type-tag">Property Unit</span></h4>
+                            <p class="text-sm mb-4">Represents an individual unit within a Property that can be leased or sold.</p>
+                            <p class="font-medium mb-2">Key Fields:</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="key-field-tag">Unit ID</span>
+                                <span class="key-field-tag">Parent Property (Link)</span>
+                                <span class="key-field-tag">Status</span>
+                                <span class="key-field-tag">Unit Type</span>
+                                <span class="key-field-tag">Square Footage</span>
+                                <span class="key-field-tag">Market Rent</span>
+                                <span class="key-field-tag">Sale Price</span>
+                                <span class="key-field-tag">Current Tenant (Dynamic)</span>
+                            </div>
+
+                            <h4 class="text-lg font-semibold mt-6">Features:</h4>
+                            <ul class="list-disc list-inside text-gray-700">
+                                <li>Hierarchical Tree View to browse Properties and Units.</li>
+                                <li>Custom Reports: "Unit Availability Report," "Occupancy Report."</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="module2">
+                            <h3 class="text-2xl font-semibold mb-4">Module 2: Lease Management (Rentals)</h3>
+                            <p class="text-gray-600 mb-6">Manages the entire lifecycle of a rental contract, from creation to automation of billing.</p>
+
+                            <h4 class="text-lg font-semibold">DocType: <span class="doc-type-tag">Lease Agreement</span></h4>
+                            <p class="text-sm mb-4">A central contract governing a rental.</p>
+                            <p class="font-medium mb-2">Key Fields:</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="key-field-tag">Tenant (Link: Customer)</span>
+                                <span class="key-field-tag">Property Unit (Link)</span>
+                                <span class="key-field-tag">Lease Start Date</span>
+                                <span class="key-field-tag">Lease End Date</span>
+                                <span class="key-field-tag">Rent Amount</span>
+                                <span class="key-field-tag">Rent Cycle</span>
+                                <span class="key-field-tag">Security Deposit</span>
+                                <span class="key-field-tag">Status</span>
+                            </div>
+
+                            <h4 class="text-lg font-semibold mt-6">Core Automation & Logic:</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                                <li>**On `Submit`:** Changes Unit status to "Occupied", sets Tenant link, creates Security Deposit invoice, and creates a `Subscription` for auto-generating rent invoices.</li>
+                                <li>**On `Expire`/`Terminate`:** Changes Unit status to "Vacant", clears Tenant link, stops the `Subscription`.</li>
+                                <li>**Notifications:** Automated reminders for "Lease Expiry" and "Rent Due".</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="module3">
+                            <h3 class="text-2xl font-semibold mb-4">Module 3: Maintenance Management</h3>
+                            <p class="text-gray-600 mb-6">Tracks maintenance tickets for properties and units, linking them to costs and tenant requests.</p>
+
+                            <h4 class="text-lg font-semibold">DocType: <span class="doc-type-tag">Maintenance Request</span></h4>
+                            <p class="text-sm mb-4">Manages maintenance tickets for properties and units.</p>
+                            <p class="font-medium mb-2">Key Fields:</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="key-field-tag">Raised By (Link: Customer/User)</span>
+                                <span class="key-field-tag">Property (Link)</span>
+                                <span class="key-field-tag">Unit (Link)</span>
+                                <span class="key-field-tag">Issue Description</span>
+                                <span class="key-field-tag">Priority</span>
+                                <span class="key-field-tag">Status</span>
+                                <span class="key-field-tag">Assigned To</span>
+                            </div>
+
+                            <h4 class="text-lg font-semibold mt-6">Core Integration:</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                                <li>Generates standard ERPNext `Maintenance Visit`.</li>
+                                <li>Links to `Stock Entry` (for materials) or `Purchase Invoice` (for external suppliers).</li>
+                                <li>All costs roll up to the `Property` and `Unit` DocTypes for profitability tracking.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="module4">
+                            <h3 class="text-2xl font-semibold mb-4">Module 4: Property Sales Management</h3>
+                            <p class="text-gray-600 mb-6">Handles the one-time sale of units, common for real estate developers, including payment plans.</p>
+
+                            <h4 class="text-lg font-semibold">DocType: <span class="doc-type-tag">Property Sale Agreement</span></h4>
+                            <p class="text-sm mb-4">Manages the sale of a unit.</p>
+                            <p class="font-medium mb-2">Key Fields:</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="key-field-tag">Buyer (Link: Customer)</span>
+                                <span class="key-field-tag">Property Unit (Link)</span>
+                                <span class="key-field-tag">Sale Price</span>
+                                <span class="key-field-tag">Payment Plan (Child Table)</span>
+                                <span class="key-field-tag">Sales Agent (Link: Sales Partner)</span>
+                            </div>
+
+                            <h4 class="text-lg font-semibold mt-6">Core Integration:</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                                <li>Can be generated from a "Won" `Opportunity` in the CRM.</li>
+                                <li>Each `Payment Plan` installment generates a `Sales Invoice` or `Payment Request`.</li>
+                                <li>Updates `Property Unit` status to "Sold (Pending Handover)" or "Sold".</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="module5">
+                            <h3 class="text-2xl font-semibold mb-4">Module 5: <span class="portal-tag">Tenant Portal</span></h3>
+                            <p class="text-gray-600 mb-6">A self-service portal for tenants (Customers) using the standard ERPNext Portal framework.</p>
+
+                            <h4 class="text-lg font-semibold mt-6">Portal Pages:</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                                <li>**My Lease:** View active `Lease Agreement` details and payment history.</li>
+                                <li>**Pay Rent:** Display outstanding `Sales Invoices` and integrate with a Payment Gateway for online payments.</li>
+                            </ul>
+                            
+                            <h4 class="text-lg font-semibold mt-6">Web Forms:</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                                <li>**Submit Maintenance Request:** A web form that creates a `Maintenance Request` document and allows tenants to view its status.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="module6">
+                            <h3 class="text-2xl font-semibold mb-4">Module 6: <span class="portal-tag">Owner Portal</span></h3>
+                            <p class="text-gray-600 mb-6">A self-service portal for property owners (who are Customers/Suppliers of the management company).</p>
+                            
+                            <h4 class="text-lg font-semibold mt-6">Portal Pages:</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                                <li>**My Properties:** Lists all properties linked to the owner.</li>
+                                <li>**Property Dashboard:** Displays a simple dashboard for each property (Occupancy, Current Tenant, Recent Income, Recent Expenses).</li>
+                                <li>**Report Access:** Provides access to simplified, read-only reports for their properties (e.g., "Owner P&L Statement").</li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-content" id="module7">
+                            <h3 class="text-2xl font-semibold mb-4">Module 7: <span class="integration-tag">Advanced CRM Integration</span></h3>
+                            <p class="text-gray-600 mb-6">Automates the top of the sales/lease funnel by capturing leads from external sources.</p>
+
+                            <h4 class="text-lg font-semibold mt-6">Feature: Lead Automation</h4>
+                            <ul class="list-disc list-inside text-gray-700 space-y-2">
+                                <li>Create inbound API endpoints to accept data from external websites (e.g., company website, Zillow, Bayut, property portals).</li>
+                                <li>Logic to automatically create a `Lead` in ERPNext CRM from this data, with the `Lead Source` pre-filled.</li>
+                                <li>Assign leads to sales agents based on round-robin or territory rules.</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content" id="module8">
+                            <h3 class="text-2xl font-semibold mb-4">Module 8: Facility Booking</h3>
+                            <p class="text-gray-600 mb-6">Manages shared resources within a property, allowing tenants to book them via the portal.</p>
+
+                            <h4 class="text-lg font-semibold">DocType: <span class="doc-type-tag">Bookable Facility</span></h4>
+                            <p class="text-sm mb-4">Defines a shared resource.</p>
+                            <p class="font-medium mb-2">Key Fields:</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="key-field-tag">Facility Name</span>
+                                <span class="key-field-tag">Property (Link)</span>
+                                <span class="key-field-tag">Booking Fee</span>
+                                <span class="key-field-tag">Booking Rules</span>
+                            </div>
+
+                            <h4 class="text-lg font-semibold mt-6">DocType: <span class="doc-type-tag">Facility Booking</span></h4>
+                            <p class="text-sm mb-4">A booking record, similar to a calendar event.</p>
+                            <p class="font-medium mb-2">Key Fields:</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="key-field-tag">Tenant (Link: Customer)</span>
+                                <span class="key-field-tag">Facility (Link)</span>
+                                <span class="key-field-tag">Start Time</span>
+                                <span class="key-field-tag">End Time</span>
+                                <span class="key-field-tag">Status</span>
+                            </div>
+                            
+                            <h4 class="text-lg font-semibold mt-6">Portal Integration:</h4>
+                            <ul class="list-disc list-inside text-gray-700">
+                                <li>Add a "Book Facility" page to the Tenant Portal with a calendar view.</li>
+                                <li>Allows tenants to create a `Facility Booking` document.</li>
+                                <li>If a `Booking Fee` exists, automatically generate a `Sales Invoice`.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="integrations" class="mb-12 scroll-m-20">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">5. Core ERPNext Integrations</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    This introductory section explains that the app's power comes from leveraging the core ERPNext framework, not reinventing it. All modules are deeply interconnected with these standard DocTypes.
+                </p>
+                <div class="card">
+                    <p class="text-gray-700 leading-relaxed">
+                        This app **MUST** leverage the core framework.
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 mt-4">
+                        <li>**Accounting:** `Sales Invoice` (for rent, deposits, sale payments, booking fees), `Purchase Invoice` (for maintenance), `Journal Entry` (for expense allocation), `Cost Center` (can be set per `Property`).</li>
+                        <li>**CRM:** `Customer` (Tenants, Buyers, Owners), `Opportunity` (tracking potential sales/leases), `Lead` (from external portals).</li>
+                        <li>**Maintenance:** `Maintenance Visit` (for scheduling work).</li>
+                        <li>**Projects:** Can be used for large-scale development or refurbishment projects.</li>
+                        <li>**HR:** `Sales Partner` (for calculating agent commissions on sales/leases).</li>
+                        <li>**Portal & Web Forms:** Used for `Tenant Portal` and `Owner Portal`.</li>
+                        <li>**Subscriptions:** Used for auto-generating recurring rent invoices.</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="nfrs" class="mb-12 scroll-m-20">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">6. Non-Functional Requirements</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    This final section outlines the technical and usability standards the application must meet to be successful, focusing on security, performance, and user experience.
+                </p>
+                <div class="card">
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>**Security:** Full Role-Based Permissions. (e.g., A Property Manager for "Skyline Tower" cannot see units or financials for "Marina Complex"; A Tenant can only see their *own* lease and invoices).</li>
+                        <li>**Usability:** The interface must be clean and intuitive. A custom "Real Estate Dashboard" workspace should be the landing page.</li>
+                        <li>**Warning:** Do not use `alert()` or `confirm()`. All notifications must be non-blocking (e.g., using `frappe.msgprint`).</li>
+                        <li>**Performance:** Reports (like Rent Roll) must load quickly, even with thousands of properties and units.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // --- Chart.js Donut Chart ---
+            const ctx = document.getElementById('moduleChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Core DocTypes & Features', 'Portal Modules', 'Integration Modules'],
+                        datasets: [{
+                            label: 'Module Breakdown',
+                            data: [5, 2, 1], // M 1,2,3,4,8 are Core. M 5,6 are Portals. M 7 is Integration.
+                            backgroundColor: [
+                                'rgb(31, 41, 55)',    // gray-800
+                                'rgb(16, 185, 129)',  // green-500
+                                'rgb(107, 33, 168)'   // purple-700
+                            ],
+                            borderColor: '#fdfcf9',
+                            borderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed !== null) {
+                                            label += context.parsed + ' modules';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // --- Tabbed Interface Logic ---
+            const tabButtonsContainer = document.getElementById('tab-buttons');
+            const tabContents = document.getElementById('tab-contents');
+            
+            if (tabButtonsContainer && tabContents) {
+                const buttons = tabButtonsContainer.querySelectorAll('.tab-button');
+                const contents = tabContents.querySelectorAll('.tab-content');
+
+                tabButtonsContainer.addEventListener('click', function (e) {
+                    const targetButton = e.target.closest('.tab-button');
+                    if (!targetButton) return;
+
+                    const tabId = targetButton.dataset.tab;
+                    if (!tabId) return;
+
+                    buttons.forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    targetButton.classList.add('active');
+
+                    contents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            }
+
+            // --- Mobile Navigation ---
+            const mobileNav = document.getElementById('mobile-nav');
+            if (mobileNav) {
+                mobileNav.addEventListener('change', function() {
+                    window.location.hash = this.value;
+                });
+            }
+
+            // --- Scroll-Spy for Desktop Nav ---
+            const desktopNav = document.getElementById('desktop-nav');
+            if (desktopNav) {
+                const links = desktopNav.querySelectorAll('.nav-link');
+                const sections = document.querySelectorAll('main section');
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.id;
+                            links.forEach(link => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === `#${id}`) {
+                                    link.classList.add('active');
+                                }
+                            });
+                        }
+                    });
+                }, { rootMargin: "-50% 0px -50% 0px", threshold: 0.1 }); 
+
+                sections.forEach(section => {
+                    observer.observe(section);
+                });
+
+                // Smooth scroll for nav links
+                links.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href');
+                        document.querySelector(targetId).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    });
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>

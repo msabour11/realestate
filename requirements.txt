@@ -1,0 +1,5 @@
+# Real Estate App Requirements
+# Dependencies are managed by Frappe Bench
+# This file is for reference and pip compatibility
+
+# No additional dependencies required beyond frappe and erpnext
