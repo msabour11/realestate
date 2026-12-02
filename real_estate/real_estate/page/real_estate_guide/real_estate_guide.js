@@ -4,7 +4,8 @@ frappe.pages["real-estate-guide"].on_page_load = function (wrapper) {
 		title: __("Real Estate User Guide"),
 		single_column: true,
 	});
-	page.main.html(frappe.render_template("real_estate_guide"));
+	// plain HTML: render_template would parse the CSS braces as template tags
+	page.main.html(frappe.templates["real_estate_guide"]);
 	const $root = page.main.find(".reg-guide");
 
 	const set_lang = (lang) => {
