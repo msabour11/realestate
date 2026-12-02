@@ -7,3 +7,4 @@
 real_estate.patches.v1_0.cleanup_obsolete_doctypes
 real_estate.patches.v1_0.remove_real_estate_project_doctype
 real_estate.patches.v1_0.migrate_projects_to_standard
+real_estate.patches.v1_0.set_sale_agreement_totals

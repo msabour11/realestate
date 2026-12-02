@@ -1,6 +1,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.utils import flt
 
 from real_estate.permissions import check_create_permission
 
@@ -54,9 +55,11 @@ class PropertySaleAgreement(Document):
     def update_property_unit_status(self, status):
         if not self.property_unit:
             return
+        sold = status == "Sold"
         frappe.db.set_value("Property Unit", self.property_unit, {
             "status": status,
-            "current_buyer": self.buyer if status == "Sold" else None
+            "current_buyer": self.buyer if sold else None,
+            "sale_agreement": self.name if sold else None,
         })
 
     @frappe.whitelist()
@@ -88,6 +91,9 @@ class PropertySaleAgreement(Document):
         invoice = frappe.new_doc("Sales Invoice")
         invoice.customer = self.buyer
         invoice.company = self.company
+        # keep the agreement date: without set_posting_time ERPNext resets the posting
+        # date to today and a back-dated agreement fails on "Due Date before Posting Date"
+        invoice.set_posting_time = 1
         invoice.posting_date = self.agreement_date or frappe.utils.nowdate()
         invoice.due_date = self.agreement_date or frappe.utils.nowdate()
         
@@ -175,3 +181,23 @@ def create_sales_invoice(docname):
     """Whitelisted method to create sales invoice from client"""
     doc = frappe.get_doc("Property Sale Agreement", docname)
     return doc.create_sales_invoice()
+
+
+def update_sale_agreement_totals(agreement):
+    """Paid / outstanding of an agreement, from its submitted sales invoices"""
+    if not agreement or not frappe.db.exists("Property Sale Agreement", agreement):
+        return
+    totals = frappe.get_all("Sales Invoice",
+        filters={"property_sale_agreement": agreement, "docstatus": 1},
+        fields=["sum(grand_total) as total", "sum(outstanding_amount) as outstanding"])[0]
+    total, outstanding = flt(totals.total), flt(totals.outstanding)
+    frappe.db.set_value("Property Sale Agreement", agreement, {
+        "total_paid": total - outstanding,
+        "total_outstanding": outstanding,
+    }, update_modified=False)
+
+
+def on_sales_invoice_change(doc, method):
+    if doc.get("property_sale_agreement"):
+        update_sale_agreement_totals(doc.property_sale_agreement)
+

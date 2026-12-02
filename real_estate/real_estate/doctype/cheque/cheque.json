@@ -36,6 +36,7 @@
   "column_break_status",
   "collected_in_account",
   "collection_journal_entry",
+  "reversal_journal_entry",
   "settlement_section",
   "settlement_amount",
   "discount_amount",
@@ -115,8 +116,7 @@
    "fieldname": "currency",
    "fieldtype": "Link",
    "label": "Currency",
-   "options": "Currency",
-   "default": "EGP"
+   "options": "Currency"
   },
   {
    "fieldname": "party_section",
@@ -142,8 +142,7 @@
    "fieldname": "party_name",
    "fieldtype": "Data",
    "label": "Party Name",
-   "read_only": 1,
-   "fetch_from": "party.customer_name"
+   "read_only": 1
   },
   {
    "fieldname": "column_break_party",
@@ -211,7 +210,8 @@
    "fieldname": "collection_date",
    "fieldtype": "Date",
    "label": "Collection Date",
-   "depends_on": "eval:doc.status=='Collected'"
+   "depends_on": "eval:doc.status=='Collected'",
+   "no_copy": 1
   },
   {
    "fieldname": "column_break_status",
@@ -222,14 +222,24 @@
    "fieldtype": "Link",
    "label": "Collected In Account",
    "options": "Account",
-   "depends_on": "eval:doc.status=='Collected'"
+   "depends_on": "eval:doc.status=='Collected'",
+   "no_copy": 1
   },
   {
    "fieldname": "collection_journal_entry",
    "fieldtype": "Link",
    "label": "Collection Journal Entry",
    "options": "Journal Entry",
-   "read_only": 1
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reversal_journal_entry",
+   "fieldtype": "Link",
+   "label": "Bounce / Return Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "settlement_section",
@@ -241,13 +251,15 @@
    "fieldname": "settlement_amount",
    "fieldtype": "Currency",
    "label": "Cash Amount Received",
-   "read_only": 1
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "discount_amount",
    "fieldtype": "Currency",
    "label": "Discount Given",
-   "read_only": 1
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "column_break_settlement",
@@ -258,7 +270,8 @@
    "fieldtype": "Link",
    "label": "Settlement Journal Entry",
    "options": "Journal Entry",
-   "read_only": 1
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "accounting_section",
@@ -287,7 +300,8 @@
    "fieldtype": "Link",
    "label": "Journal Entry",
    "options": "Journal Entry",
-   "read_only": 1
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "remarks_section",
@@ -321,7 +335,7 @@
    "link_fieldname": "cheque"
   }
  ],
- "modified": "2024-01-01 00:00:00.000000",
+ "modified": "2026-12-02 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "Real Estate",
  "name": "Cheque",

@@ -140,7 +140,10 @@ def create_payment_entries_for_schedules(sales_invoice, schedule_names):
             "reference_doctype": "Sales Invoice",
             "reference_name": sales_invoice,
             "allocated_amount": outstanding,
-            "due_date": schedule.due_date
+            "due_date": schedule.due_date,
+            # ties the payment to its schedule row, so the row shows as paid
+            # (and templates that allocate by payment term accept it)
+            "payment_term": schedule.payment_term,
         })
         
         # Set Project and Cost Center from invoice
@@ -166,9 +169,6 @@ def create_payment_entries_for_schedules(sales_invoice, schedule_names):
         
         pe.insert(ignore_permissions=True)
         created_entries.append(pe.name)
-    
-    if created_entries:
-        frappe.db.commit()
     
     return created_entries
 

@@ -22,6 +22,9 @@ class UnitBooking(Document):
         self.create_customer_if_not_exists()
 
     def on_cancel(self):
+        self.db_set("status", "Cancelled")
+        if not self.cancellation_date:
+            self.db_set("cancellation_date", nowdate())
         self.release_unit()
 
     def validate_unit_availability(self):
@@ -92,6 +95,8 @@ class UnitBooking(Document):
 
     def release_unit(self):
         """Release the unit when booking is cancelled"""
+        if self.converted_to_sale or frappe.db.get_value("Property Unit", self.unit, "status") != "Reserved":
+            return  # the unit was sold (or re-let) meanwhile: leave it
         frappe.db.set_value("Property Unit", self.unit, "status", "Available")
         frappe.db.set_value("Property Unit", self.unit, "reserved_by", None)
 
@@ -167,15 +172,21 @@ class UnitBooking(Document):
     @frappe.whitelist()
     def cancel_booking(self, reason=None, refund_amount=0):
         """Cancel booking and release unit"""
-        self.cancellation_date = nowdate()
-        self.cancellation_reason = reason
-        self.refund_amount = refund_amount
-        self.status = "Cancelled"
-        self.save()
-        
-        # Release unit
-        self.release_unit()
-        
+        if self.converted_to_sale:
+            frappe.throw(_("This booking was converted to sale {0}. Cancel the sale agreement instead.").format(
+                self.sale_agreement))
+        # status and cancellation fields are not editable after submit: write them directly
+        self.db_set({
+            "cancellation_date": nowdate(),
+            "cancellation_reason": reason,
+            "refund_amount": flt(refund_amount),
+        })
+        if self.docstatus == 1:
+            self.cancel()  # on_cancel sets the status and releases the unit
+        else:
+            self.db_set("status", "Cancelled")
+            self.release_unit()
+
         frappe.msgprint(_("Booking cancelled successfully"))
 
 

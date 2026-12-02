@@ -8,26 +8,53 @@ from frappe.utils import flt, getdate, nowdate
 
 def on_payment_entry_submit(doc, method):
     """Auto-create Cheque when Payment Entry with cheque mode of payment is submitted"""
+    update_sale_agreements_for(doc)
+
     if not is_cheque_payment(doc):
         return
-    
-    # Check if cheque already exists for this payment entry
-    existing_cheque = frappe.db.exists("Cheque", {"payment_entry": doc.name})
-    if existing_cheque:
+    if not frappe.db.get_single_value("Real Estate Settings", "enable_cheque_management"):
         return
-    
-    # Create cheque automatically
+
+    # Check if cheque already exists for this payment entry
+    if frappe.db.exists("Cheque", {"payment_entry": doc.name, "docstatus": ["<", 2]}):
+        return
+
     create_cheque_from_payment_entry(doc)
 
 
 def on_payment_entry_cancel(doc, method):
-    """Cancel linked cheque when Payment Entry is cancelled"""
+    """Cancel the linked cheque, which also cancels its collection / bounce / settlement entries"""
     cheque = frappe.db.get_value("Cheque", {"payment_entry": doc.name, "docstatus": 1}, "name")
     if cheque:
-        cheque_doc = frappe.get_doc("Cheque", cheque)
-        if cheque_doc.status in ["Draft", "Under Collection"]:
-            cheque_doc.cancel()
-            frappe.msgprint(_("Linked Cheque {0} has been cancelled").format(cheque))
+        frappe.get_doc("Cheque", cheque).cancel()
+        frappe.msgprint(_("Linked Cheque {0} has been cancelled").format(cheque))
+    draft = frappe.db.get_value("Cheque", {"payment_entry": doc.name, "docstatus": 0}, "name")
+    if draft:
+        frappe.delete_doc("Cheque", draft, ignore_permissions=True)
+
+    update_sale_agreements_for(doc)
+
+
+def update_sale_agreements_for(doc):
+    """Refresh paid / outstanding on the sale agreements of the invoices this entry touches"""
+    from real_estate.real_estate.doctype.property_sale_agreement.property_sale_agreement import (
+        update_sale_agreement_totals,
+    )
+
+    invoices = set()
+    if doc.doctype == "Payment Entry":
+        invoices = {r.reference_name for r in doc.get("references") if r.reference_doctype == "Sales Invoice"}
+    elif doc.doctype == "Journal Entry":
+        invoices = {r.reference_name for r in doc.get("accounts") if r.reference_type == "Sales Invoice"}
+    if not invoices:
+        return
+    for agreement in frappe.get_all("Sales Invoice", filters={"name": ["in", list(invoices)],
+            "property_sale_agreement": ["is", "set"]}, pluck="property_sale_agreement"):
+        update_sale_agreement_totals(agreement)
+
+
+def on_journal_entry_change(doc, method):
+    update_sale_agreements_for(doc)
 
 
 def is_cheque_payment(doc):
@@ -67,8 +94,6 @@ def create_cheque_from_payment_entry(doc):
         cheque_number = doc.reference_no or f"CHQ-{doc.name}"
         cheque_date = doc.reference_date or doc.posting_date
         
-        # DEBUG: Log the values
-        frappe.log_error(f"Creating cheque for PE {doc.name}: reference_date={doc.reference_date}, posting_date={doc.posting_date}, cheque_date={cheque_date}", "Cheque Creation Debug")
         
         # Create cheque document
         cheque = frappe.new_doc("Cheque")
@@ -80,7 +105,6 @@ def create_cheque_from_payment_entry(doc):
         cheque.party_type = party_type
         cheque.party = party
         cheque.payment_entry = doc.name
-        cheque.company = doc.company
         
         # Try to get bank name from payment account
         if doc.payment_type == "Receive":
@@ -141,7 +165,7 @@ def create_cheque_from_payment_entry(doc):
         return cheque.name
         
     except Exception as e:
-        frappe.log_error(f"Error creating cheque from Payment Entry {doc.name}: {str(e)}")
+        frappe.log_error(title=f"Cheque not created for Payment Entry {doc.name}")
         frappe.msgprint(
             _("Could not create cheque automatically: {0}").format(str(e)),
             indicator="orange",

@@ -175,7 +175,15 @@ doc_events = {
     "Payment Entry": {
         "on_submit": "real_estate.api.payment_entry_hooks.on_payment_entry_submit",
         "on_cancel": "real_estate.api.payment_entry_hooks.on_payment_entry_cancel",
-    }
+    },
+    "Journal Entry": {
+        "on_submit": "real_estate.api.payment_entry_hooks.on_journal_entry_change",
+        "on_cancel": "real_estate.api.payment_entry_hooks.on_journal_entry_change",
+    },
+    "Sales Invoice": {
+        "on_submit": "real_estate.real_estate.doctype.property_sale_agreement.property_sale_agreement.on_sales_invoice_change",
+        "on_cancel": "real_estate.real_estate.doctype.property_sale_agreement.property_sale_agreement.on_sales_invoice_change",
+    },
 }
 
 # Scheduled Tasks
