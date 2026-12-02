@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"re_header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Real Estate</b></span>\",\"col\":12}},{\"id\":\"re_projects\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Projects\",\"col\":4}},{\"id\":\"re_units\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Units\",\"col\":4}},{\"id\":\"re_bookings\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bookings\",\"col\":4}},{\"id\":\"re_sales\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales\",\"col\":4}},{\"id\":\"re_installments\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Installments\",\"col\":4}},{\"id\":\"re_collections\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Collections\",\"col\":4}},{\"id\":\"re_spacer\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"re_operations_header\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Operations</b></span>\",\"col\":12}},{\"id\":\"re_projects_card\",\"type\":\"card\",\"data\":{\"card_name\":\"Projects & Units\",\"col\":4}},{\"id\":\"re_sales_card\",\"type\":\"card\",\"data\":{\"card_name\":\"Sales & Bookings\",\"col\":4}},{\"id\":\"re_purchases_card\",\"type\":\"card\",\"data\":{\"card_name\":\"Purchases\",\"col\":4}},{\"id\":\"re_payments_card\",\"type\":\"card\",\"data\":{\"card_name\":\"Payments & Cheques\",\"col\":4}},{\"id\":\"re_rentals_card\",\"type\":\"card\",\"data\":{\"card_name\":\"Rentals & Facilities\",\"col\":4}},{\"id\":\"re_reports_card\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"id\":\"re_settings_card\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":4}}]",
+ "content": "[{\"id\": \"re_header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Real Estate</b></span>\", \"col\": 12}}, {\"id\": \"re_projects\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Projects\", \"col\": 4}}, {\"id\": \"re_units\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Units\", \"col\": 4}}, {\"id\": \"re_bookings\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bookings\", \"col\": 4}}, {\"id\": \"re_sales\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales\", \"col\": 4}}, {\"id\": \"re_installments\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Installments\", \"col\": 4}}, {\"id\": \"re_collections\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Collections\", \"col\": 4}}, {\"id\": \"reguideSc\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"User Guide\", \"col\": 3}}, {\"id\": \"re_spacer\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"re_operations_header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Operations</b></span>\", \"col\": 12}}, {\"id\": \"re_projects_card\", \"type\": \"card\", \"data\": {\"card_name\": \"Projects & Units\", \"col\": 4}}, {\"id\": \"re_sales_card\", \"type\": \"card\", \"data\": {\"card_name\": \"Sales & Bookings\", \"col\": 4}}, {\"id\": \"re_purchases_card\", \"type\": \"card\", \"data\": {\"card_name\": \"Purchases\", \"col\": 4}}, {\"id\": \"re_payments_card\", \"type\": \"card\", \"data\": {\"card_name\": \"Payments & Cheques\", \"col\": 4}}, {\"id\": \"re_rentals_card\", \"type\": \"card\", \"data\": {\"card_name\": \"Rentals & Facilities\", \"col\": 4}}, {\"id\": \"re_reports_card\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"re_settings_card\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 4}}]",
  "creation": "2026-08-22 16:45:11.657363",
  "custom_blocks": [],
  "docstatus": 0,
@@ -315,7 +315,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Settings",
-   "link_count": 0,
+   "link_count": 1,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -338,9 +338,21 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "User Guide",
+   "link_count": 0,
+   "link_to": "real-estate-guide",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link",
+   "dependencies": "",
+   "only_for": ""
   }
  ],
- "modified": "2026-08-22 16:49:10.065207",
+ "modified": "2026-12-02 16:00:00.000000",
  "modified_by": "Administrator",
  "module": "Real Estate",
  "name": "Real Estate",
@@ -393,6 +405,14 @@
    "link_to": "Collection Report",
    "report_ref_doctype": "Property Sale Agreement",
    "type": "Report"
+  },
+  {
+   "label": "User Guide",
+   "link_to": "real-estate-guide",
+   "type": "Page",
+   "color": "Grey",
+   "doc_view": "",
+   "stats_filter": "[]"
   }
  ],
  "title": "Real Estate"

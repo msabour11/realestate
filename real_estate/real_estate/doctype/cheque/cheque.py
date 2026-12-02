@@ -270,7 +270,7 @@ class Cheque(Document):
             shared = frappe.db.count("Cheque", {"settlement_journal_entry": settlement, "docstatus": 1,
                 "name": ["!=", self.name]})
             if shared:
-                frappe.throw(_("Journal Entry {0} settles several cheques. Cancel it first.").format(settlement))
+                frappe.throw(_("Journal Entry {0} settles several cheques. Cancel that Journal Entry first: its cheques go back to Under Collection.").format(settlement))
             frappe.get_doc("Journal Entry", settlement).cancel()
 
         if self.reversal_journal_entry and frappe.db.get_value("Journal Entry", self.reversal_journal_entry, "docstatus") == 1:
@@ -390,6 +390,29 @@ class Cheque(Document):
         frappe.msgprint(_("Cheque settled with cash payment. Journal Entry {0} created.").format(
             frappe.utils.get_link_to_form("Journal Entry", je)))
         return je
+
+
+def on_journal_entry_cancel(doc, method=None):
+    """A cheque entry cancelled on its own puts its cheques back one step.
+    Runs before Frappe's link check, so clearing the links here lets the cancel through."""
+    for c in frappe.get_all("Cheque", filters={"docstatus": 1, "settlement_journal_entry": doc.name}, pluck="name"):
+        frappe.db.set_value("Cheque", c, {"status": "Under Collection", "settlement_journal_entry": None,
+            "settlement_amount": 0, "discount_amount": 0})
+
+    for c in frappe.get_all("Cheque", filters={"docstatus": 1, "reversal_journal_entry": doc.name}, pluck="name"):
+        cheque = frappe.get_doc("Cheque", c)
+        cheque._adjust_payment_schedule(paid=True)
+        collected = cheque.collection_journal_entry and frappe.db.get_value(
+            "Journal Entry", cheque.collection_journal_entry, "docstatus") == 1
+        cheque.db_set({"status": "Collected" if collected else "Under Collection", "reversal_journal_entry": None})
+        update_linked_sale_agreement(cheque)
+
+    for c in frappe.get_all("Cheque", filters={"docstatus": 1, "collection_journal_entry": doc.name},
+            fields=["name", "status"]):
+        if c.status != "Collected":
+            frappe.throw(_("Cheque {0} is {1}: cancel its bounce entry first.").format(c.name, _(c.status)))
+        frappe.db.set_value("Cheque", c.name, {"status": "Under Collection", "collection_journal_entry": None,
+            "collection_date": None, "collected_in_account": None})
 
 
 def update_linked_sale_agreement(cheque):

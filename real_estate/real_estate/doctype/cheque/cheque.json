@@ -85,7 +85,8 @@
    "fieldname": "bank_name",
    "fieldtype": "Data",
    "label": "Bank Name",
-   "reqd": 1
+   "reqd": 1,
+   "allow_on_submit": 1
   },
   {
    "fieldname": "column_break_details",
@@ -151,12 +152,14 @@
   {
    "fieldname": "contact_person",
    "fieldtype": "Data",
-   "label": "Contact Person"
+   "label": "Contact Person",
+   "allow_on_submit": 1
   },
   {
    "fieldname": "contact_mobile",
    "fieldtype": "Data",
-   "label": "Contact Mobile"
+   "label": "Contact Mobile",
+   "allow_on_submit": 1
   },
   {
    "fieldname": "reference_section",

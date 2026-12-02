@@ -35,7 +35,8 @@ class LeaseAgreement(Document):
     def on_update_after_submit(self):
         if self.status in {"Terminated", "Expired"}:
             stop_only = self.status == "Expired"
-            self.cleanup_related_documents(stop_only=stop_only)
+            # the deposit invoice stays: the deposit is refunded or kept separately
+            self.cleanup_related_documents(stop_only=stop_only, keep_deposit=True)
             self.update_property_unit_on_termination()
 
     def set_property_from_unit(self):
@@ -82,8 +83,8 @@ class LeaseAgreement(Document):
         subscription.end_date = self.lease_end_date
         subscription.append("plans", {"plan": plan_name, "qty": 1})
         check_create_permission("Subscription")
+        # Subscription is not submittable in v15: it is active once saved
         subscription.insert(ignore_permissions=True)
-        subscription.submit()
         self.db_set("subscription", subscription.name)
 
     def get_or_create_subscription_plan(self):
@@ -135,18 +136,24 @@ class LeaseAgreement(Document):
         invoice.insert(ignore_permissions=True)
         self.db_set("security_deposit_invoice", invoice.name)
 
-    def cleanup_related_documents(self, stop_only=False):
+    def cleanup_related_documents(self, stop_only=False, keep_deposit=False):
         if self.subscription and frappe.db.exists("Subscription", self.subscription):
             subscription = frappe.get_doc("Subscription", self.subscription)
             if stop_only:
                 subscription.cancel_subscription_at_period_end()
-            else:
+            elif subscription.status != "Cancelled":
+                # ERPNext compares nowdate() (a string) with current_invoice_start (a date)
+                # and raises TypeError; ISO strings on both sides compare correctly
+                if subscription.current_invoice_start:
+                    subscription.current_invoice_start = str(subscription.current_invoice_start)
                 subscription.cancel_subscription()
 
-        if not stop_only and self.security_deposit_invoice and frappe.db.exists(
+        if not keep_deposit and self.security_deposit_invoice and frappe.db.exists(
             "Sales Invoice", self.security_deposit_invoice
         ):
             invoice = frappe.get_doc("Sales Invoice", self.security_deposit_invoice)
+            # this lease links to the invoice, which would block deleting or cancelling it
+            self.db_set("security_deposit_invoice", None)
             if invoice.docstatus == 0:
                 invoice.delete()
             elif invoice.docstatus == 1 and invoice.status != "Cancelled":

@@ -1,0 +1,18 @@
+{
+ "content": null,
+ "creation": "2026-12-02 16:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "fa fa-book",
+ "idx": 0,
+ "modified": "2026-12-02 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Real Estate",
+ "name": "real-estate-guide",
+ "owner": "Administrator",
+ "page_name": "real-estate-guide",
+ "roles": [],
+ "standard": "Yes",
+ "system_page": 0,
+ "title": "Real Estate User Guide"
+}

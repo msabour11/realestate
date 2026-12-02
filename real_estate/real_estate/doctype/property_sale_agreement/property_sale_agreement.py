@@ -16,10 +16,24 @@ class PropertySaleAgreement(Document):
 
     def on_submit(self):
         self.update_property_unit_status("Sold")
+        if self.booking:
+            # also covers an amended agreement taking over from a cancelled one
+            frappe.db.set_value("Unit Booking", self.booking, {
+                "converted_to_sale": 1, "sale_agreement": self.name, "status": "Converted to Sale"})
 
     def on_cancel(self):
         self.status = "Cancelled"
-        self.update_property_unit_status("Available")
+        self.db_set("status", "Cancelled")
+        booking_active = self.booking and frappe.db.get_value("Unit Booking", self.booking, "docstatus") == 1
+        if booking_active:
+            # the booking links back to this agreement, which would block the cancel:
+            # put the booking back to Active so it can be converted again (or amended)
+            frappe.db.set_value("Unit Booking", self.booking, {
+                "converted_to_sale": 0, "sale_agreement": None, "status": "Active"})
+            frappe.db.set_value("Property Unit", self.property_unit, {
+                "status": "Reserved", "current_buyer": None, "sale_agreement": None})
+        else:
+            self.update_property_unit_status("Available")
 
     def set_property_from_unit(self):
         if self.property_unit:
@@ -199,5 +213,9 @@ def update_sale_agreement_totals(agreement):
 
 def on_sales_invoice_change(doc, method):
     if doc.get("property_sale_agreement"):
+        if method == "on_cancel" and frappe.db.get_value(
+            "Property Sale Agreement", doc.property_sale_agreement, "sales_invoice") == doc.name:
+            # the agreement links back to its invoice, which would block the cancel;
+            # clearing it also frees the agreement for a corrected invoice
+            frappe.db.set_value("Property Sale Agreement", doc.property_sale_agreement, "sales_invoice", None)
         update_sale_agreement_totals(doc.property_sale_agreement)
-

@@ -1,0 +1,334 @@
+<div class="reg-guide">
+<style>
+.reg-guide{max-width:980px;margin:0 auto;padding:8px 4px 48px;font-size:14.5px;line-height:1.75;color:var(--text-color)}
+.reg-guide h2{font-size:21px;font-weight:700;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--border-color)}
+.reg-guide h3{font-size:16px;font-weight:600;margin:22px 0 6px}
+.reg-guide p,.reg-guide li{max-width:76ch}
+.reg-guide .reg-hero{background:var(--subtle-accent,var(--bg-light-gray));border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.reg-guide .reg-hero h1{font-size:26px;font-weight:700;margin:0 0 6px}
+.reg-guide .reg-hero p{margin:0;color:var(--text-muted)}
+.reg-guide .reg-toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.reg-guide .reg-toc a{padding:5px 11px;border-radius:999px;background:var(--card-bg,var(--fg-color));border:1px solid var(--border-color);color:var(--text-color);text-decoration:none;font-size:13px}
+.reg-guide .reg-toc a:hover{border-color:var(--primary)}
+.reg-guide .reg-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.reg-guide .reg-flow div{background:var(--card-bg,var(--fg-color));border:1px solid var(--border-color);border-radius:10px;padding:10px 12px}
+.reg-guide .reg-flow b{display:block;font-size:14px}
+.reg-guide .reg-flow span{font-size:12.5px;color:var(--text-muted)}
+.reg-guide ol.reg-steps{padding-inline-start:22px}
+.reg-guide ol.reg-steps li{margin:6px 0}
+.reg-guide .reg-note{border-radius:10px;padding:10px 14px;margin:12px 0;background:var(--bg-blue,#eaf3ff);color:var(--text-color)}
+.reg-guide .reg-warn{border-radius:10px;padding:10px 14px;margin:12px 0;background:var(--bg-orange,#fff2e5);color:var(--text-color)}
+.reg-guide .reg-note b:first-child,.reg-guide .reg-warn b:first-child{display:block}
+.reg-guide table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+.reg-guide th,.reg-guide td{border-bottom:1px solid var(--border-color);padding:7px 9px;vertical-align:top;text-align:start}
+.reg-guide th{color:var(--text-muted);font-weight:600}
+.reg-guide .reg-btn{display:inline-block;border:1px solid var(--border-color);border-radius:6px;padding:0 7px;background:var(--control-bg);font-weight:600;font-size:13px;white-space:nowrap}
+.reg-guide .reg-pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.reg-guide .p-orange{background:var(--bg-orange,#fff2e5);color:var(--text-on-orange,#b54708)}
+.reg-guide .p-green{background:var(--bg-green,#e6f6ec);color:var(--text-on-green,#18794e)}
+.reg-guide .p-red{background:var(--bg-red,#fdecec);color:var(--text-on-red,#c0392b)}
+.reg-guide .p-yellow{background:var(--bg-yellow,#fff8db);color:var(--text-on-yellow,#8a6d00)}
+.reg-guide .p-blue{background:var(--bg-blue,#eaf3ff);color:var(--text-on-blue,#1f5fbf)}
+.reg-guide .p-gray{background:var(--bg-gray,#eef0f2);color:var(--text-muted)}
+.reg-guide a[data-route]{cursor:pointer}
+.reg-guide .reg-acc{font-family:var(--font-stack);font-size:13px;background:var(--control-bg);border-radius:8px;padding:8px 12px;margin:6px 0}
+.reg-guide [dir=rtl] ol.reg-steps,.reg-guide [dir=rtl] ul{padding-inline-start:22px}
+@media (max-width:760px){.reg-guide .reg-flow{grid-template-columns:1fr 1fr}.reg-guide table{font-size:12.5px}}
+</style>
+
+<!-- ======================================================= ARABIC ======================================================= -->
+<div class="reg-lang" data-lang="ar" dir="rtl" style="display:none">
+<div class="reg-hero">
+  <h1>دليل المستخدم: إدارة العقارات</h1>
+  <p>كيف يبيع فريق المبيعات الوحدات بالتقسيط، وكيف تحصّل الحسابات الأقساط بالشيكات، وكيف تُدار الإيجارات والصيانة والمرافق. كل الخطوات من مساحة العمل <b>Real Estate</b>.</p>
+  <div class="reg-flow">
+    <div><b>١. الحجز</b><span>حجز الوحدة للعميل مع عربون</span></div>
+    <div><b>٢. عقد البيع</b><span>تحويل الحجز إلى عقد وتحديد خطة الدفع</span></div>
+    <div><b>٣. الفاتورة</b><span>فاتورة واحدة بقيمة الوحدة وجدول أقساط</span></div>
+    <div><b>٤. الشيكات</b><span>شيك لكل قسط، ثم تحصيل أو ارتجاع</span></div>
+    <div><b>٥. المتابعة</b><span>متتبع الأقساط ولوحة الشيكات</span></div>
+  </div>
+  <div class="reg-toc">
+    <a data-goto="setup">الإعداد</a><a data-goto="units">المشاريع والوحدات</a><a data-goto="booking">الحجز</a><a data-goto="sale">عقد البيع والفاتورة</a><a data-goto="cheques">الشيكات</a><a data-goto="follow">المتابعة والتقارير</a><a data-goto="lease">الإيجار</a><a data-goto="maint">الصيانة والمرافق</a><a data-goto="purchase">شراء العقارات</a><a data-goto="errors">رسائل الأخطاء</a><a data-goto="demo">البيانات التجريبية</a>
+  </div>
+</div>
+
+<h2 data-section="setup">الإعداد لأول مرة (مدير النظام)</h2>
+<p>افتح <a data-route="Form/Real Estate Settings">إعدادات العقارات</a> واضبط الحسابات. الشيكات لا تعمل بشكل صحيح بدونها.</p>
+<table>
+  <tr><th>الحقل</th><th>ماذا تضع فيه</th></tr>
+  <tr><td>حساب الشيكات تحت التحصيل</td><td>حساب أصول متداولة مستقل (مثل <i>شيكات تحت التحصيل</i>). لا تستخدم حساب البنك ولا حساب إيرادات.</td></tr>
+  <tr><td>حساب البنك الافتراضي</td><td>البنك الذي تودع فيه الشيكات.</td></tr>
+  <tr><td>حساب المدينين الافتراضي</td><td>حساب العملاء (المدينون).</td></tr>
+  <tr><td>حساب الخصم المسموح به</td><td>حساب مصروف يستخدم عند السداد النقدي مع خصم.</td></tr>
+  <tr><td>حساب إيراد رسوم الحجز</td><td>إيراد حجوزات المرافق.</td></tr>
+  <tr><td>تفعيل إدارة الشيكات</td><td>اتركه مفعلاً حتى تُنشأ الشيكات تلقائياً.</td></tr>
+</table>
+<div class="reg-warn"><b>مهم: طريقة الدفع «شيك»</b>افتح <a data-route="Form/Mode of Payment/شيك">طريقة الدفع شيك</a> واجعل الحساب الافتراضي للشركة هو <b>حساب الشيكات تحت التحصيل</b>، وليس البنك. هكذا يبقى الشيك في حساب مستقل حتى يُحصّل فعلاً.</div>
+<p><b>خطط الدفع:</b> كل خطة هي <a data-route="List/Payment Terms Template">نموذج شروط دفع</a> من ERPNext. كل سطر نسبة من السعر وعدد أيام بعد تاريخ الفاتورة (مثال: مقدم 25% يوم 0، ثم 12 قسطاً 6.25% كل 30 يوماً). مجموع النسب 100%.</p>
+
+<h2 data-section="units">المشاريع والوحدات</h2>
+<ol class="reg-steps">
+  <li><a data-route="List/Project">المشروع</a>: مشروع ERPNext عادي (مثل أبراج الياسمين).</li>
+  <li><a data-route="List/Property">العقار</a>: المبنى أو المجمع، ويمكن أن يكون له عقار أب.</li>
+  <li><a data-route="List/Unit Type">نوع الوحدة</a>: شقة، فيلا، محل، مكتب...</li>
+  <li><a data-route="List/Property Unit">الوحدة</a>: رقم الوحدة، العقار، المشروع، النوع، الدور، المساحة، الغرف، <b>سعر البيع</b> و<b>الإيجار السوقي</b>.</li>
+</ol>
+<p>حالة الوحدة تتغير تلقائياً:</p>
+<table>
+  <tr><th>الحالة</th><th>متى</th></tr>
+  <tr><td><span class="reg-pill p-green">Available</span></td><td>متاحة للبيع أو الإيجار</td></tr>
+  <tr><td><span class="reg-pill p-yellow">Reserved</span></td><td>عليها حجز معتمد</td></tr>
+  <tr><td><span class="reg-pill p-blue">Sold</span></td><td>عقد بيع معتمد (المشتري والعقد ظاهران على الوحدة)</td></tr>
+  <tr><td><span class="reg-pill p-gray">Occupied</span></td><td>مؤجرة بعقد إيجار ساري</td></tr>
+  <tr><td><span class="reg-pill p-gray">Vacant</span></td><td>انتهى أو أُنهي عقد إيجارها</td></tr>
+</table>
+
+<h2 data-section="booking">الحجز (فريق المبيعات)</h2>
+<ol class="reg-steps">
+  <li>افتح <a data-route="List/Unit Booking">حجز وحدة</a> ← جديد. اختر <b>المشروع</b> ثم <b>الوحدة</b> (تظهر الوحدات المتاحة فقط). يُملأ السعر والنوع والمساحة تلقائياً.</li>
+  <li>اختر العميل أو اكتب اسمه وجواله ورقم هويته (يُنشأ العميل عند الاعتماد إن لم يكن موجوداً).</li>
+  <li>أدخل <b>مبلغ العربون</b>، والخصم إن وجد (نسبة أو مبلغ)، و<b>الدفعة المقدمة</b> و<b>عدد سنوات التقسيط</b>: يُحسب صافي السعر والقسط الشهري التقريبي.</li>
+  <li>اضغط <span class="reg-btn">حفظ</span> ثم <span class="reg-btn">اعتماد</span>. تصبح الوحدة <span class="reg-pill p-yellow">Reserved</span>. إذا فُعّل «انتهاء الحجوزات تلقائياً» في الإعدادات، ينتهي الحجز بعد تاريخ الصلاحية إن لم يُحوّل لبيع.</li>
+  <li>عند توقيع العقد اضغط <span class="reg-btn">Convert to Sale</span>: يُنشأ عقد بيع مسودة ويفتح أمامك.</li>
+  <li>إذا اعتذر العميل اضغط <span class="reg-btn">Cancel Booking</span> واكتب السبب ومبلغ الاسترداد. تعود الوحدة متاحة.</li>
+</ol>
+
+<h2 data-section="sale">عقد البيع والفاتورة</h2>
+<ol class="reg-steps">
+  <li>في عقد البيع حدد <b>تاريخ العقد</b> و<b>نموذج شروط الدفع</b> ورقم العقد وتاريخ التسليم المتوقع، ثم <span class="reg-btn">اعتماد</span>. تصبح الوحدة <span class="reg-pill p-blue">Sold</span>.</li>
+  <li>اضغط <span class="reg-btn">Create Sales Invoice</span>: فاتورة واحدة بقيمة الوحدة، بتاريخ العقد، وفيها <b>جدول الدفع</b> بتواريخ الأقساط. يمكن أن يكون تاريخ العقد قديماً.</li>
+  <li>راجع الفاتورة واعتمدها.</li>
+</ol>
+<p>يعرض العقد دائماً <b>إجمالي المدفوع</b> و<b>إجمالي المتبقي</b>، ويتحدثان مع كل دفعة أو شيك مرتجع.</p>
+<div class="reg-note"><b>إلغاء عقد بيع</b>ألغِ الدفعات أولاً، ثم الفاتورة، ثم العقد. يعود الحجز «نشط» وتعود الوحدة «محجوزة»، فيمكن تعديل العقد (Amend) أو إلغاء الحجز.</div>
+
+<h2 data-section="cheques">الشيكات</h2>
+<h3>استلام شيكات الأقساط</h3>
+<ol class="reg-steps">
+  <li>افتح الفاتورة المعتمدة ← <span class="reg-btn">Payments</span> ← <span class="reg-btn">Create Cheque Payments</span>، واختر الأقساط التي استلمت شيكاتها.</li>
+  <li>يُنشأ قيد دفع (مسودة) لكل قسط بطريقة الدفع «شيك» وتاريخ استحقاق القسط. في كل قيد اكتب <b>رقم الشيك</b> في «المرجع» وتأكد من تاريخ الاستلام، ثم اعتمده.</li>
+  <li>عند الاعتماد يُنشأ <a data-route="List/Cheque">الشيك</a> تلقائياً بحالة <span class="reg-pill p-orange">Under Collection</span>. صحّح <b>اسم البنك</b> في الشيك إن لزم (يمكن تعديله بعد الاعتماد).</li>
+</ol>
+<p>يُعتبر القسط مدفوعاً في الفاتورة من لحظة استلام الشيك، والمبلغ محفوظ في حساب «الشيكات تحت التحصيل» حتى يُحصّل.</p>
+<h3>دورة حياة الشيك</h3>
+<table>
+  <tr><th>الإجراء (زر في الشيك)</th><th>الحالة الجديدة</th><th>القيد المحاسبي</th><th>أثره على العميل</th></tr>
+  <tr><td>عند الاستلام</td><td><span class="reg-pill p-orange">Under Collection</span></td><td>من الشيكات تحت التحصيل إلى العميل</td><td>القسط مسدد</td></tr>
+  <tr><td><span class="reg-btn">Collect Cheque</span></td><td><span class="reg-pill p-green">Collected</span></td><td>من البنك إلى الشيكات تحت التحصيل</td><td>لا تغيير</td></tr>
+  <tr><td><span class="reg-btn">Mark Bounced</span></td><td><span class="reg-pill p-red">Bounced</span></td><td>من العميل (على الفاتورة) إلى الشيكات تحت التحصيل، أو إلى البنك إن كان محصلاً</td><td>القسط يعود غير مسدد وتظهر الفاتورة «مدفوعة جزئياً»</td></tr>
+  <tr><td><span class="reg-btn">Return Cheque</span></td><td><span class="reg-pill p-yellow">Returned</span></td><td>من العميل (على الفاتورة) إلى الشيكات تحت التحصيل</td><td>القسط يعود غير مسدد</td></tr>
+  <tr><td><span class="reg-btn">Return with Cash Payment</span></td><td><span class="reg-pill p-blue">Settled</span></td><td>من الصندوق/البنك + الخصم المسموح به إلى الشيكات تحت التحصيل</td><td>القسط يبقى مسدداً</td></tr>
+</table>
+<h3>تحصيل الشيكات المستحقة</h3>
+<p>افتح <a data-route="cheque-dashboard">لوحة الشيكات</a>: تعرض الشيكات المستحقة اليوم وهذا الأسبوع والمتأخرة. حصّل شيكاً واحداً بزر <span class="reg-btn">Collect</span>، أو افتح الشيك واضغط <span class="reg-btn">Collect Cheque</span> واختر تاريخ التحصيل والبنك.</p>
+<h3>شيك مرتجع من البنك</h3>
+<ol class="reg-steps">
+  <li>افتح الشيك ← <span class="reg-btn">Mark Bounced</span>، واكتب التاريخ والسبب. يعود القسط مستحقاً على العميل.</li>
+  <li>عند إحضار شيك بديل: من الفاتورة ← <span class="reg-btn">Create Cheque Payments</span> للقسط نفسه (أو قيد دفع جديد بطريقة «شيك»). يُنشأ شيك جديد تحت التحصيل.</li>
+  <li>إن دفع العميل نقداً أو تحويلاً: سجّل قيد دفع عادياً على الفاتورة.</li>
+</ol>
+<h3>استبدال الشيك بالنقد</h3>
+<p>للشيك تحت التحصيل: <span class="reg-btn">Return with Cash Payment</span>، أدخل المبلغ النقدي والخصم (يجب أن يساوي مجموعهما قيمة الشيك)، وراجع المعاينة قبل التأكيد.</p>
+<h3>شيكات للموردين</h3>
+<p>قيد دفع من نوع «دفع» لمورد بطريقة «شيك» ينشئ شيكاً من نوع <b>Payable</b>. عند صرفه من البنك اضغط <span class="reg-btn">Collect Cheque</span>: يُخصم المبلغ من البنك.</p>
+<div class="reg-warn"><b>الإلغاء</b>إلغاء قيد الدفع يلغي الشيك وكل قيوده. إلغاء الشيك يلغي قيود التحصيل والارتجاع والتسوية الخاصة به. إلغاء قيد يومية للشيك وحده يعيد الشيك خطوة للخلف (مثلاً من «محصّل» إلى «تحت التحصيل»).</div>
+
+<h2 data-section="follow">المتابعة والتقارير</h2>
+<table>
+  <tr><th>الأداة</th><th>استخدمها لـ</th></tr>
+  <tr><td><a data-route="query-report/Installment Tracker">متتبع الأقساط</a></td><td>كل قسط مع حالته: Paid أو Cheque Pending أو Bounced أو Overdue أو Due Soon، وحالة الشيك المرتبط. يمكن إنشاء دفعة أو كشف حساب منه.</td></tr>
+  <tr><td><a data-route="query-report/Collection Report">تقرير التحصيل</a></td><td>المحصّل والمتأخر لكل عميل، وإرسال تذكيرات.</td></tr>
+  <tr><td><a data-route="cheque-dashboard">لوحة الشيكات</a></td><td>الشيكات المستحقة والمتأخرة والمرتجعة وآخر التحصيلات.</td></tr>
+  <tr><td><a data-route="query-report/Sales Summary Report">ملخص المبيعات</a> و<a data-route="query-report/Unit Status Report">حالة الوحدات</a> و<a data-route="query-report/Unit Availability Report">الوحدات المتاحة</a></td><td>المبيعات والمخزون المتبقي.</td></tr>
+  <tr><td><a data-route="query-report/Rent Roll Report">سجل الإيجارات</a> و<a data-route="query-report/Lease Expiry Report">انتهاء العقود</a></td><td>الإيجارات الحالية والعقود القريبة من الانتهاء.</td></tr>
+</table>
+<p>تظهر نافذة تذكير يومية بالأقساط القريبة للمستخدمين المحددين في الإعدادات، وتُرسل رسائل تذكير وملخص أسبوعي إن كانت مفعلة.</p>
+
+<h2 data-section="lease">الإيجار</h2>
+<ol class="reg-steps">
+  <li><a data-route="List/Lease Agreement">عقد إيجار</a> جديد: المستأجر، الوحدة، تاريخ البداية والنهاية، الإيجار ودورته (شهري، ربعي...)، <b>صنف الإيجار</b> (RENT-INCOME)، والتأمين وصنفه (RENT-DEPOSIT) إن وجد.</li>
+  <li>عند الاعتماد: تصبح الوحدة <span class="reg-pill p-gray">Occupied</span> ويُسجّل المستأجر عليها، ويُنشأ <b>اشتراك</b> يصدر فواتير الإيجار تلقائياً، وتُنشأ <b>فاتورة التأمين مسودة</b> لتراجعها وتعتمدها.</li>
+  <li>لإنهاء العقد غيّر حقل الحالة في العقد المعتمد إلى Terminated واحفظ (يتوقف الاشتراك، وتصبح الوحدة شاغرة Vacant، وتبقى فاتورة التأمين لاسترداده أو خصمه). العقود المنتهية تُعالج يومياً.</li>
+</ol>
+
+<h2 data-section="maint">الصيانة والمرافق</h2>
+<h3>طلبات الصيانة</h3>
+<p><a data-route="List/Maintenance Request">طلب صيانة</a>: مقدم الطلب (مستأجر أو مالك أو موظف)، العقار والوحدة، وصف المشكلة، الأولوية، والمكلّف. أضف التكاليف في جدول التكاليف. عند الاعتماد تُضاف التكلفة إلى «إجمالي تكلفة الصيانة» في الوحدة والعقار.</p>
+<h3>حجز المرافق</h3>
+<p>عرّف المرفق في <a data-route="List/Bookable Facility">المرافق القابلة للحجز</a> مع رسوم الحجز. ثم <a data-route="List/Facility Booking">حجز مرفق</a>: الساكن، المرفق، وقت البداية والنهاية. يمنع النظام الحجز المتداخل، وعند الاعتماد تُنشأ فاتورة الرسوم.</p>
+
+<h2 data-section="purchase">شراء العقارات</h2>
+<p><a data-route="List/Property Purchase">شراء عقار</a> لتسجيل شراء وحدة من الخارج أو إعادة شراء وحدة مباعة (Buyback) أو مزاد. أدخل البائع والتكاليف (السعر، الرسوم، العمولة). عند الاعتماد تُنشأ الوحدة (أو تُحدّث في حالة إعادة الشراء) وفاتورة شراء، ويمكن الدفع بزر <span class="reg-btn">Make Payment</span>.</p>
+
+<h2 data-section="errors">رسائل الأخطاء الشائعة</h2>
+<table>
+  <tr><th>الرسالة</th><th>الحل</th></tr>
+  <tr><td>Unit … already has an active booking</td><td>اختر وحدة متاحة، أو ألغِ الحجز الآخر.</td></tr>
+  <tr><td>Cash amount + Discount must equal cheque amount</td><td>عدّل المبلغ النقدي أو الخصم ليساوي مجموعهما قيمة الشيك.</td></tr>
+  <tr><td>The cheque was already posted to ...</td><td>اخترت حساب الشيكات نفسه كبنك للتحصيل. اختر حساب البنك، وتأكد من إعداد طريقة الدفع «شيك».</td></tr>
+  <tr><td>This booking was converted to sale</td><td>ألغِ عقد البيع بدلاً من إلغاء الحجز.</td></tr>
+  <tr><td>Sales Invoice ... already exists for this agreement</td><td>افتح الفاتورة الموجودة من زر <span class="reg-btn">View Sales Invoice</span>.</td></tr>
+</table>
+
+<h2 data-section="demo">جولة في البيانات التجريبية</h2>
+<table>
+  <tr><th>السجل</th><th>ماذا يوضح</th></tr>
+  <tr><td>عبدالله القحطاني، الوحدة Y1-101، فاتورة 600,000</td><td>13 شيكاً: 6 محصلة، شيك مرتجع من البنك وتم استبداله، شيك محصّل ثم ارتد (مستحق)، شيك أعيد للعميل (مستحق)، شيك سُدد نقداً مع خصم 2,500، و4 شيكات مؤجلة تحت التحصيل. المتبقي على العميل 75,000.</td></tr>
+  <tr><td>سارة العتيبي، الوحدة Y1-201، 620,000</td><td>رسوم الحجز بتحويل بنكي، والمقدم بشيك محصّل، و3 أقساط بشيكات مؤجلة، ودفعة التسليم غير مسددة.</td></tr>
+  <tr><td>فيصل الحربي، الوحدة Y1-301</td><td>حجز نشط بخصم 50,000 ينتهي 28-12-2026.</td></tr>
+  <tr><td>نورة الدوسري، الوحدة Y1-202</td><td>حجز ملغى مع استرداد العربون، والوحدة متاحة.</td></tr>
+  <tr><td>مؤسسة الراجحي التجارية، المحل Y1-G01</td><td>عقد إيجار 12,000 شهرياً مع تأمين 24,000، وطلب صيانة بتكلفة 1,800.</td></tr>
+  <tr><td>قاعة المناسبات - برج 1</td><td>حجز مرفق يوم 10-12-2026 مع فاتورة 500.</td></tr>
+  <tr><td>شركة البناء المتقدم</td><td>شيك صادر لمورد بمبلغ 45,000 وتم صرفه.</td></tr>
+</table>
+</div>
+
+<!-- ======================================================= ENGLISH ======================================================= -->
+<div class="reg-lang" data-lang="en" dir="ltr" style="display:none">
+<div class="reg-hero">
+  <h1>Real Estate: user guide</h1>
+  <p>How sales staff sell units on instalments, how accounts collect instalments by cheque, and how leases, maintenance and facilities are run. Everything starts from the <b>Real Estate</b> workspace.</p>
+  <div class="reg-flow">
+    <div><b>1. Booking</b><span>Reserve the unit with a deposit</span></div>
+    <div><b>2. Sale agreement</b><span>Convert the booking, choose the payment plan</span></div>
+    <div><b>3. Invoice</b><span>One invoice for the unit with an instalment schedule</span></div>
+    <div><b>4. Cheques</b><span>One cheque per instalment, then collect or return</span></div>
+    <div><b>5. Follow-up</b><span>Installment Tracker and Cheque Dashboard</span></div>
+  </div>
+  <div class="reg-toc">
+    <a data-goto="setup">Setup</a><a data-goto="units">Projects &amp; units</a><a data-goto="booking">Booking</a><a data-goto="sale">Agreement &amp; invoice</a><a data-goto="cheques">Cheques</a><a data-goto="follow">Follow-up &amp; reports</a><a data-goto="lease">Leasing</a><a data-goto="maint">Maintenance &amp; facilities</a><a data-goto="purchase">Property purchase</a><a data-goto="errors">Error messages</a><a data-goto="demo">Demo data</a>
+  </div>
+</div>
+
+<h2 data-section="setup">First-time setup (administrator)</h2>
+<p>Open <a data-route="Form/Real Estate Settings">Real Estate Settings</a> and set the accounts. Cheques do not post correctly without them.</p>
+<table>
+  <tr><th>Field</th><th>What to set</th></tr>
+  <tr><td>Cheques Under Collection Account</td><td>A separate current-asset account (e.g. <i>Cheques Under Collection</i>). Never the bank or an income account.</td></tr>
+  <tr><td>Default Bank Account</td><td>The bank you deposit cheques into.</td></tr>
+  <tr><td>Default Receivable Account</td><td>The customers (debtors) account.</td></tr>
+  <tr><td>Discount Allowed Account</td><td>Expense account used when a cheque is settled in cash with a discount.</td></tr>
+  <tr><td>Booking Fees Income Account</td><td>Income from facility bookings.</td></tr>
+  <tr><td>Enable Cheque Management</td><td>Keep it on so cheques are created automatically.</td></tr>
+</table>
+<div class="reg-warn"><b>Important: the "Cheque" mode of payment</b>Open <a data-route="Form/Mode of Payment/شيك">Mode of Payment شيك (Cheque)</a> and set the company's default account to the <b>Cheques Under Collection</b> account, not the bank. The cheque then sits in its own account until it is actually collected.</div>
+<p><b>Payment plans</b> are standard ERPNext <a data-route="List/Payment Terms Template">Payment Terms Templates</a>. Each line is a share of the price and a number of days after the invoice date (e.g. 25% down on day 0, then 12 × 6.25% every 30 days). Shares add up to 100%.</p>
+
+<h2 data-section="units">Projects &amp; units</h2>
+<ol class="reg-steps">
+  <li><a data-route="List/Project">Project</a>: a normal ERPNext project (e.g. Al Yasmin Towers).</li>
+  <li><a data-route="List/Property">Property</a>: the building or compound; it can have a parent property.</li>
+  <li><a data-route="List/Unit Type">Unit Type</a>: apartment, villa, shop, office…</li>
+  <li><a data-route="List/Property Unit">Property Unit</a>: unit ID, property, project, type, floor, area, rooms, <b>sale price</b> and <b>market rent</b>.</li>
+</ol>
+<p>The unit status changes by itself:</p>
+<table>
+  <tr><th>Status</th><th>When</th></tr>
+  <tr><td><span class="reg-pill p-green">Available</span></td><td>Free to sell or rent</td></tr>
+  <tr><td><span class="reg-pill p-yellow">Reserved</span></td><td>Has a submitted booking</td></tr>
+  <tr><td><span class="reg-pill p-blue">Sold</span></td><td>Has a submitted sale agreement (buyer and agreement shown on the unit)</td></tr>
+  <tr><td><span class="reg-pill p-gray">Occupied</span></td><td>Rented under an active lease</td></tr>
+  <tr><td><span class="reg-pill p-gray">Vacant</span></td><td>Its lease ended or was terminated</td></tr>
+</table>
+
+<h2 data-section="booking">Booking (sales)</h2>
+<ol class="reg-steps">
+  <li>Open <a data-route="List/Unit Booking">Unit Booking</a> → New. Pick the <b>Project</b>, then the <b>Unit</b> (only available units are offered). Price, type and area fill in.</li>
+  <li>Pick the customer, or type name, mobile and ID number (the customer is created on submit if new).</li>
+  <li>Enter the <b>Booking Amount</b>, any discount (percentage or fixed), the <b>Down Payment</b> and <b>Installment Years</b>: net price and an indicative monthly instalment are calculated.</li>
+  <li><span class="reg-btn">Save</span> then <span class="reg-btn">Submit</span>. The unit becomes <span class="reg-pill p-yellow">Reserved</span>. If Auto Expire Bookings is on in the settings, a booking not converted by its expiry date expires.</li>
+  <li>When the contract is signed, click <span class="reg-btn">Convert to Sale</span>: a draft sale agreement is created and opened.</li>
+  <li>If the customer withdraws, click <span class="reg-btn">Cancel Booking</span> with a reason and the refund amount. The unit becomes available again.</li>
+</ol>
+
+<h2 data-section="sale">Sale agreement &amp; invoice</h2>
+<ol class="reg-steps">
+  <li>On the agreement set the <b>Agreement Date</b>, the <b>Payment Terms Template</b>, contract number and expected handover date, then <span class="reg-btn">Submit</span>. The unit becomes <span class="reg-pill p-blue">Sold</span>.</li>
+  <li>Click <span class="reg-btn">Create Sales Invoice</span>: one invoice for the unit, dated on the agreement date, with a <b>Payment Schedule</b> of instalment dates. Back-dated agreements work.</li>
+  <li>Review and submit the invoice.</li>
+</ol>
+<p>The agreement always shows <b>Total Paid</b> and <b>Total Outstanding</b>; they update with every payment and every returned cheque.</p>
+<div class="reg-note"><b>Cancelling a sale</b>Cancel the payments first, then the invoice, then the agreement. The booking goes back to Active and the unit to Reserved, so you can Amend the agreement or cancel the booking.</div>
+
+<h2 data-section="cheques">Cheques</h2>
+<h3>Receiving instalment cheques</h3>
+<ol class="reg-steps">
+  <li>Open the submitted invoice → <span class="reg-btn">Payments</span> → <span class="reg-btn">Create Cheque Payments</span> and tick the instalments you received cheques for.</li>
+  <li>A draft Payment Entry is created per instalment with mode "Cheque" and the instalment's due date. In each, type the <b>cheque number</b> in Reference No, check the posting date, and submit.</li>
+  <li>On submit a <a data-route="List/Cheque">Cheque</a> is created automatically as <span class="reg-pill p-orange">Under Collection</span>. Correct the <b>bank name</b> on it if needed (editable after submit).</li>
+</ol>
+<p>The instalment counts as paid on the invoice from the moment the cheque is received; the money sits in Cheques Under Collection until it clears.</p>
+<h3>Cheque lifecycle</h3>
+<table>
+  <tr><th>Action (button on the cheque)</th><th>New status</th><th>Accounting</th><th>Effect for the customer</th></tr>
+  <tr><td>On receipt</td><td><span class="reg-pill p-orange">Under Collection</span></td><td>Dr Cheques Under Collection / Cr customer</td><td>Instalment paid</td></tr>
+  <tr><td><span class="reg-btn">Collect Cheque</span></td><td><span class="reg-pill p-green">Collected</span></td><td>Dr Bank / Cr Cheques Under Collection</td><td>No change</td></tr>
+  <tr><td><span class="reg-btn">Mark Bounced</span></td><td><span class="reg-pill p-red">Bounced</span></td><td>Dr customer (against the invoice) / Cr Cheques Under Collection, or Cr Bank if it was collected</td><td>Instalment owed again; invoice shows Partly Paid</td></tr>
+  <tr><td><span class="reg-btn">Return Cheque</span></td><td><span class="reg-pill p-yellow">Returned</span></td><td>Dr customer (against the invoice) / Cr Cheques Under Collection</td><td>Instalment owed again</td></tr>
+  <tr><td><span class="reg-btn">Return with Cash Payment</span></td><td><span class="reg-pill p-blue">Settled</span></td><td>Dr Cash/Bank + Discount Allowed / Cr Cheques Under Collection</td><td>Instalment stays paid</td></tr>
+</table>
+<h3>Collecting cheques that are due</h3>
+<p>Open the <a data-route="cheque-dashboard">Cheque Dashboard</a>: cheques due today, this week and overdue. Collect one with <span class="reg-btn">Collect</span>, or open the cheque and click <span class="reg-btn">Collect Cheque</span>, choosing the date and bank.</p>
+<h3>A cheque bounces</h3>
+<ol class="reg-steps">
+  <li>Open the cheque → <span class="reg-btn">Mark Bounced</span> with date and reason. The instalment is owed again.</li>
+  <li>When the customer brings a replacement: on the invoice use <span class="reg-btn">Create Cheque Payments</span> for that instalment (or a new Payment Entry with mode "Cheque"). A new cheque under collection is created.</li>
+  <li>If they pay cash or by transfer: record a normal Payment Entry against the invoice.</li>
+</ol>
+<h3>Swapping a cheque for cash</h3>
+<p>For a cheque under collection: <span class="reg-btn">Return with Cash Payment</span>, enter cash and discount (together they must equal the cheque), check the preview, confirm.</p>
+<h3>Cheques to suppliers</h3>
+<p>A "Pay" Payment Entry to a supplier with mode "Cheque" creates a <b>Payable</b> cheque. When the bank pays it out, click <span class="reg-btn">Collect Cheque</span>: the bank is credited.</p>
+<div class="reg-warn"><b>Cancelling</b>Cancelling a Payment Entry cancels its cheque and all the cheque's entries. Cancelling a cheque cancels its collection, bounce/return and settlement entries. Cancelling one cheque journal entry on its own moves the cheque one step back (e.g. Collected → Under Collection).</div>
+
+<h2 data-section="follow">Follow-up &amp; reports</h2>
+<table>
+  <tr><th>Tool</th><th>Use it for</th></tr>
+  <tr><td><a data-route="query-report/Installment Tracker">Installment Tracker</a></td><td>Every instalment with its status (Paid, Cheque Pending, Bounced, Overdue, Due Soon) and its cheque. Create a payment or a customer statement from it.</td></tr>
+  <tr><td><a data-route="query-report/Collection Report">Collection Report</a></td><td>Collected and late amounts per customer; send reminders.</td></tr>
+  <tr><td><a data-route="cheque-dashboard">Cheque Dashboard</a></td><td>Due, overdue and bounced cheques and recent collections.</td></tr>
+  <tr><td><a data-route="query-report/Sales Summary Report">Sales Summary</a>, <a data-route="query-report/Unit Status Report">Unit Status</a>, <a data-route="query-report/Unit Availability Report">Unit Availability</a></td><td>Sales and stock left to sell.</td></tr>
+  <tr><td><a data-route="query-report/Rent Roll Report">Rent Roll</a>, <a data-route="query-report/Lease Expiry Report">Lease Expiry</a></td><td>Current rents and leases about to end.</td></tr>
+</table>
+<p>A daily pop-up lists upcoming instalments for the users named in the settings; reminder emails and a weekly collection summary go out when enabled.</p>
+
+<h2 data-section="lease">Leasing</h2>
+<ol class="reg-steps">
+  <li>New <a data-route="List/Lease Agreement">Lease Agreement</a>: tenant, unit, start and end dates, rent and rent cycle (monthly, quarterly…), <b>Rent Item</b> (RENT-INCOME), and the security deposit with its item (RENT-DEPOSIT) if any.</li>
+  <li>On submit: the unit becomes <span class="reg-pill p-gray">Occupied</span> with the tenant on it, a <b>Subscription</b> is created that raises rent invoices automatically, and the <b>deposit invoice is created as a draft</b> for you to review and submit.</li>
+  <li>To end a lease, change the Status of the submitted lease to Terminated and save (the subscription stops, the unit becomes Vacant, and the deposit invoice stays so you can refund or keep the deposit). Expired leases are processed daily.</li>
+</ol>
+
+<h2 data-section="maint">Maintenance &amp; facilities</h2>
+<h3>Maintenance requests</h3>
+<p><a data-route="List/Maintenance Request">Maintenance Request</a>: requester (tenant, owner or staff), property and unit, the issue, priority and assignee. Add costs in the costs table. On submit the cost is added to the unit's and property's total maintenance cost.</p>
+<h3>Facility bookings</h3>
+<p>Define the facility in <a data-route="List/Bookable Facility">Bookable Facility</a> with its fee. Then <a data-route="List/Facility Booking">Facility Booking</a>: resident, facility, start and end time. Overlapping bookings are refused; on submit the fee invoice is created.</p>
+
+<h2 data-section="purchase">Property purchase</h2>
+<p><a data-route="List/Property Purchase">Property Purchase</a> records buying a unit from outside, buying back a sold unit (Buyback) or an auction. Enter the seller and the costs (price, fees, commission). On submit the unit is created (or updated for a buyback) together with a purchase invoice; pay it with <span class="reg-btn">Make Payment</span>.</p>
+
+<h2 data-section="errors">Common error messages</h2>
+<table>
+  <tr><th>Message</th><th>Fix</th></tr>
+  <tr><td>Unit … already has an active booking</td><td>Pick an available unit, or cancel the other booking.</td></tr>
+  <tr><td>Cash amount + Discount must equal cheque amount</td><td>Adjust cash or discount so they add up to the cheque.</td></tr>
+  <tr><td>The cheque was already posted to …</td><td>You chose the cheque account itself as the bank. Pick the bank account, and check the "Cheque" mode of payment setup.</td></tr>
+  <tr><td>This booking was converted to sale</td><td>Cancel the sale agreement instead of the booking.</td></tr>
+  <tr><td>Sales Invoice … already exists for this agreement</td><td>Open it with <span class="reg-btn">View Sales Invoice</span>.</td></tr>
+</table>
+
+<h2 data-section="demo">Demo data tour</h2>
+<table>
+  <tr><th>Record</th><th>What it shows</th></tr>
+  <tr><td>Abdullah Al-Qahtani, unit Y1-101, invoice 600,000</td><td>13 cheques: 6 collected, one bounced and replaced, one collected then bounced (owed), one returned to the customer (owed), one settled in cash with a 2,500 discount, 4 post-dated under collection. Customer owes 75,000.</td></tr>
+  <tr><td>Sara Al-Otaibi, unit Y1-201, 620,000</td><td>Booking fee by bank transfer, down payment by a collected cheque, 3 instalments by post-dated cheques, handover payment still open.</td></tr>
+  <tr><td>Faisal Al-Harbi, unit Y1-301</td><td>Active booking with a 50,000 discount, expires 28-12-2026.</td></tr>
+  <tr><td>Noura Al-Dosari, unit Y1-202</td><td>Cancelled booking with the deposit refunded; unit available.</td></tr>
+  <tr><td>Al Rajhi Trading Est., shop Y1-G01</td><td>Lease at 12,000 a month with a 24,000 deposit, and a 1,800 maintenance request.</td></tr>
+  <tr><td>Events hall - Tower 1</td><td>Facility booking on 10-12-2026 with a 500 invoice.</td></tr>
+  <tr><td>Advanced Construction Co.</td><td>45,000 cheque issued to a supplier and cleared.</td></tr>
+</table>
+</div>
+</div>
