@@ -212,7 +212,7 @@
   <tr><td>Booking Fees Income Account</td><td>Income from facility bookings.</td></tr>
   <tr><td>Enable Cheque Management</td><td>Keep it on so cheques are created automatically.</td></tr>
 </table>
-<div class="reg-warn"><b>Important: the "Cheque" mode of payment</b>Open <a data-route="Form/Mode of Payment/شيك">Mode of Payment شيك (Cheque)</a> and set the company's default account to the <b>Cheques Under Collection</b> account, not the bank. The cheque then sits in its own account until it is actually collected.</div>
+<div class="reg-warn"><b>Important: the "Cheque" mode of payment</b>Open <a data-route="Form/Mode of Payment/شيك">Mode of Payment شيك (Cheque)</a> and set the company’s default account to the <b>Cheques Under Collection</b> account, not the bank. The cheque then sits in its own account until it is actually collected.</div>
 <p><b>Payment plans</b> are standard ERPNext <a data-route="List/Payment Terms Template">Payment Terms Templates</a>. Each line is a share of the price and a number of days after the invoice date (e.g. 25% down on day 0, then 12 × 6.25% every 30 days). Shares add up to 100%.</p>
 
 <h2 data-section="units">Projects &amp; units</h2>
@@ -255,7 +255,7 @@
 <h3>Receiving instalment cheques</h3>
 <ol class="reg-steps">
   <li>Open the submitted invoice → <span class="reg-btn">Payments</span> → <span class="reg-btn">Create Cheque Payments</span> and tick the instalments you received cheques for.</li>
-  <li>A draft Payment Entry is created per instalment with mode "Cheque" and the instalment's due date. In each, type the <b>cheque number</b> in Reference No, check the posting date, and submit.</li>
+  <li>A draft Payment Entry is created per instalment with mode "Cheque" and the instalment’s due date. In each, type the <b>cheque number</b> in Reference No, check the posting date, and submit.</li>
   <li>On submit a <a data-route="List/Cheque">Cheque</a> is created automatically as <span class="reg-pill p-orange">Under Collection</span>. Correct the <b>bank name</b> on it if needed (editable after submit).</li>
 </ol>
 <p>The instalment counts as paid on the invoice from the moment the cheque is received; the money sits in Cheques Under Collection until it clears.</p>
@@ -280,7 +280,7 @@
 <p>For a cheque under collection: <span class="reg-btn">Return with Cash Payment</span>, enter cash and discount (together they must equal the cheque), check the preview, confirm.</p>
 <h3>Cheques to suppliers</h3>
 <p>A "Pay" Payment Entry to a supplier with mode "Cheque" creates a <b>Payable</b> cheque. When the bank pays it out, click <span class="reg-btn">Collect Cheque</span>: the bank is credited.</p>
-<div class="reg-warn"><b>Cancelling</b>Cancelling a Payment Entry cancels its cheque and all the cheque's entries. Cancelling a cheque cancels its collection, bounce/return and settlement entries. Cancelling one cheque journal entry on its own moves the cheque one step back (e.g. Collected → Under Collection).</div>
+<div class="reg-warn"><b>Cancelling</b>Cancelling a Payment Entry cancels its cheque and all the cheque’s entries. Cancelling a cheque cancels its collection, bounce/return and settlement entries. Cancelling one cheque journal entry on its own moves the cheque one step back (e.g. Collected → Under Collection).</div>
 
 <h2 data-section="follow">Follow-up &amp; reports</h2>
 <table>
@@ -302,7 +302,7 @@
 
 <h2 data-section="maint">Maintenance &amp; facilities</h2>
 <h3>Maintenance requests</h3>
-<p><a data-route="List/Maintenance Request">Maintenance Request</a>: requester (tenant, owner or staff), property and unit, the issue, priority and assignee. Add costs in the costs table. On submit the cost is added to the unit's and property's total maintenance cost.</p>
+<p><a data-route="List/Maintenance Request">Maintenance Request</a>: requester (tenant, owner or staff), property and unit, the issue, priority and assignee. Add costs in the costs table. On submit the cost is added to the unit’s and property’s total maintenance cost.</p>
 <h3>Facility bookings</h3>
 <p>Define the facility in <a data-route="List/Bookable Facility">Bookable Facility</a> with its fee. Then <a data-route="List/Facility Booking">Facility Booking</a>: resident, facility, start and end time. Overlapping bookings are refused; on submit the fee invoice is created.</p>
 
